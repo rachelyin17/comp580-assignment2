@@ -1,0 +1,25 @@
+{
+  "dataset": "configs",
+  "tid": "T-b06652",
+  "seq": 1,
+  "pass": "task",
+  "model_requests": 0,
+  "input_tokens": 0,
+  "output_tokens": 0,
+  "tool_calls": 0,
+  "reused": true,
+  "lookup_seconds": 0.0028378000715747476,
+  "error": null,
+  "decision": {
+    "reuse": true,
+    "matched": "H-c7a17f",
+    "similarity": 0.1796875,
+    "reason": "verified duplicate"
+  },
+  "seconds": 0.0028378000715747476,
+  "answer": {
+    "environment": "prod-eu",
+    "key": "auth.allow_anonymous"
+  },
+  "passed": true
+}

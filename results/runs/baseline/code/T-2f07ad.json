@@ -1,0 +1,41 @@
+{
+  "dataset": "code",
+  "tid": "T-2f07ad",
+  "seq": 8,
+  "pass": "baseline",
+  "model_requests": 10,
+  "input_tokens": 27884,
+  "output_tokens": 243,
+  "tool_calls": 9,
+  "reused": false,
+  "lookup_seconds": 0.0,
+  "error": null,
+  "seconds": 15.46162539999932,
+  "answer": {
+    "file": "adapters/square.py",
+    "value": 60
+  },
+  "passed": true,
+  "content_stats": null,
+  "transcript": [
+    "CALL list_files {\"pattern\": \"*\"}",
+    "RESULT INSTRUCTIONS.md | history.jsonl | task.json | adapters\\__init__.py | adapters\\adyen.py | adapters\\braintree.py | adapters\\checkout.py | adapters\\klarna.py | adapters\\mollie.py | adapters\\paypal.py | adapters\\square.py | adapters\\stripe.py | core\\__init__.py | core\\errors.py | core\\http.py | docs\\CONVENTIONS.md",
+    "CALL read_file {\"path\": \"task.json\"}",
+    "RESULT 1\t{ | 2\t  \"tid\": \"T-2f07ad\", | 3\t  \"seq\": 8, | 4\t  \"scenario\": \"sdk-1228\", | 5\t  \"kind\": \"timeout_drift\", | 6\t  \"target\": null, | 7\t  \"subject\": \"SDK-1228: which adapter uses a different timeout\", | 8\t  \"body\": \"Arjun Mehta (security) writing with a quick request. Rule R2 says every adapter\\nuses TIMEOUT_S = 10. ",
+    "CALL read_file {\"path\": \"INSTRUCTIONS.md\"}",
+    "RESULT 1\t# Convention audit of copy-pasted payment adapters | 2\t | 3\tYou are reviewing a payments SDK. One request about its adapters is in `task.json`; answer it from the | 4\tsource files in `adapters/`, `core/` and `docs/` and write the answer to `answer.json`. | 5\t | 6\t## Files in this directory | 7\t | 8\t- `INSTRUCTI",
+    "CALL grep {\"regex\": \"TIMEOUT_S\", \"pattern\": \"TIMEOUT_S\"}",
+    "RESULT (no matches for TIMEOUT_S)",
+    "CALL list_files {\"pattern\": \"adapters/*.py\"}",
+    "RESULT adapters\\__init__.py | adapters\\adyen.py | adapters\\braintree.py | adapters\\checkout.py | adapters\\klarna.py | adapters\\mollie.py | adapters\\paypal.py | adapters\\square.py | adapters\\stripe.py",
+    "CALL grep {\"pattern\": \"adapters/*.py\", \"regex\": \"timeout|TIMEOUT|time\"}",
+    "RESULT adapters\\adyen.py:3: Copied from the shared adapter template; the retry, timeout and signing behaviour must stay | adapters\\adyen.py:11: import time | adapters\\adyen.py:18: TIMEOUT_S = 10 | adapters\\adyen.py:52: timeout=TIMEOUT_S) | adapters\\adyen.py:55: time.sleep(BACKOFF_S ** attempt) | adapters\\braintree.p",
+    "CALL read_file {\"path\": \"adapters/square.py\"}",
+    "RESULT 1\t\"\"\"Square payment adapter for the tollgate SDK. | 2\t | 3\tCopied from the shared adapter template; the retry, timeout and signing behaviour must stay | 4\tidentical across providers (docs/CONVENTIONS.md). Only names, URLs, headers and the | 5\tprovider's own decline codes are meant to differ. | 6\t\"\"\" | 7\t | 8\timpo",
+    "CALL write_file {\"content\": \"{\\n  \\\"file\\\": \\\"adapters/square.py\\\",\\n  \\\"value\\\": 60\\n}\\n\", \"path\": \"answer.json\"}",
+    "RESULT Wrote 50 chars to answer.json",
+    "CALL read_file {\"path\": \"answer.json\"}",
+    "RESULT 1\t{ | 2\t  \"file\": \"adapters/square.py\", | 3\t  \"value\": 60 | 4\t}",
+    "SAY I have identified that `adapters/square.py` uses `TIMEOUT_S = 60` instead of `10`, and written the answer to `answer.json`."
+  ]
+}

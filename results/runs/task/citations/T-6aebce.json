@@ -1,0 +1,26 @@
+{
+  "dataset": "citations",
+  "tid": "T-6aebce",
+  "seq": 1,
+  "pass": "task",
+  "model_requests": 0,
+  "input_tokens": 0,
+  "output_tokens": 0,
+  "tool_calls": 0,
+  "reused": true,
+  "lookup_seconds": 0.0011757999891415238,
+  "error": null,
+  "decision": {
+    "reuse": true,
+    "matched": "H-ee440d",
+    "similarity": 1.0,
+    "reason": "verified duplicate"
+  },
+  "seconds": 0.0011757999891415238,
+  "answer": {
+    "doi": "10.5555/sigmod.2023.4f9d",
+    "status": "correct",
+    "wrong_fields": []
+  },
+  "passed": true
+}

@@ -1,0 +1,63 @@
+{
+  "dataset": "configs",
+  "tid": "T-807878",
+  "seq": 9,
+  "pass": "combined",
+  "model_requests": 14,
+  "input_tokens": 148061,
+  "output_tokens": 1367,
+  "tool_calls": 13,
+  "reused": false,
+  "lookup_seconds": 0.004532900056801736,
+  "error": null,
+  "decision": {
+    "reuse": false,
+    "matched": "H-20e479",
+    "similarity": 0.8515625,
+    "reason": "validation key differs"
+  },
+  "seconds": 43.46398930007126,
+  "answer": {
+    "environment": "prod-eu",
+    "key": "features.async_refunds"
+  },
+  "passed": true,
+  "content_stats": {
+    "outputs": 12,
+    "exact": 0,
+    "diffed": 0,
+    "passthrough": 12,
+    "chars_in": 40289,
+    "chars_out": 40289,
+    "overhead_seconds": 0.14311580022331327
+  },
+  "transcript": [
+    "CALL list_files {\"pattern\": \"*\"}",
+    "RESULT INSTRUCTIONS.md | history.jsonl | task.json | config\\POLICY.md | config\\dev.yaml | config\\prod-apac.yaml | config\\prod-eu.yaml | config\\prod-us-east.yaml | config\\prod-us-west.yaml | config\\staging.yaml",
+    "CALL read_file {\"path\": \"INSTRUCTIONS.md\"}",
+    "RESULT 1\t# Configuration drift audit | 2\t | 3\tYou are a platform engineer. One request about a service's configuration is in `task.json`; answer it | 4\tfrom the files in `config/` and write the answer to `answer.json`. | 5\t | 6\t## Files in this directory | 7\t | 8\t- `INSTRUCTIONS.md`: this file. | 9\t- `task.json`: the requ",
+    "CALL read_file {\"path\": \"task.json\"}",
+    "RESULT 1\t{ | 2\t  \"tid\": \"T-807878\", | 3\t  \"seq\": 9, | 4\t  \"scenario\": \"cfg-1646\", | 5\t  \"kind\": \"drift\", | 6\t  \"target\": null, | 7\t  \"subject\": \"CFG-1646: which environment drifted on a uniform key\", | 8\t  \"body\": \"Hi, Daniel Ortega from the compliance team here. Please audit the ledger-api configs for drift: find the e",
+    "CALL read_file {\"path\": \"history.jsonl\"}",
+    "RESULT 1\t{\"hid\": \"H-62eb72\", \"scenario\": \"CFG1684\", \"kind\": \"log_level_of\", \"target\": \"prod-apac\", \"subject\": \"CFG-1684: what log level does prod-apac use\", \"body\": \"Hi, Mei Lin from the support team here. Read the prod-apac configuration of shipping-api and report its logging level.\\n\\nIt is the value of ",
+    "CALL read_file {\"path\": \"config/POLICY.md\"}",
+    "RESULT 1\t# Configuration policy for ledger-api | 2\t | 3\tEvery environment under `config/` is generated from one template. The keys below must hold | 4\tthe same value in every environment; a difference on any of them is drift and is a defect. | 5\t | 6\t- `service.port` | 7\t- `service.request_timeout_ms` | 8\t- `service.max",
+    "CALL list_files {\"pattern\": \"config/*.yaml\"}",
+    "RESULT config\\dev.yaml | config\\prod-apac.yaml | config\\prod-eu.yaml | config\\prod-us-east.yaml | config\\prod-us-west.yaml | config\\staging.yaml",
+    "CALL bash {\"command\": \"python -c \\\"\\nimport yaml, glob\\n\\nuniform_keys = [\\n    'service.port', 'service.request_timeout_ms', 'service.max_body_kb',\\n    'database.pool_size', 'database.statement_timeout_ms', '",
+    "RESULT Uniform key auth.issuer varies: |   config\\dev.yaml: https://login.example.com |   config\\prod-apac.yaml: __MISSING__ |   config\\prod-eu.yaml: https://login.example.com |   config\\prod-us-east.yaml: https://login.example.com |   config\\prod-us-west.yaml: https://login.example.com |   config\\staging.yaml: https:",
+    "CALL read_file {\"path\": \"config/prod-apac.yaml\"}",
+    "RESULT 1\t# ledger-api -- prod-apac environment. Generated from the shared template; see POLICY.md before editing. | 2\t# Keys marked (uniform) must hold the same value in every environment. | 3\t | 4\tservice: | 5\t  name: ledger-api | 6\t  replicas: 12   # may vary per environment | 7\t  port: 8080   # listening port, the ",
+    "CALL bash {\"command\": \"python -c \\\"\\nimport yaml, glob\\n\\nuniform_keys = [\\n    'service.port', 'service.request_timeout_ms', 'service.max_body_kb',\\n    'database.pool_size', 'database.statement_timeout_ms', '",
+    "RESULT Key auth.issuer is missing in: ['config\\\\prod-apac.yaml'] | Key tls.verify varies among present files: |   config\\dev.yaml: False |   config\\prod-apac.yaml: True |   config\\prod-eu.yaml: True |   config\\prod-us-east.yaml: True |   config\\prod-us-west.yaml: True |   config\\staging.yaml: True | Key features.async_ref",
+    "CALL bash {\"command\": \"python -c \\\"\\nimport yaml\\nwith open('config/prod-eu.yaml') as f:\\n    d = yaml.safe_load(f)\\nprint(d['features']['async_refunds'])\\n\\\"\"}",
+    "RESULT True",
+    "CALL bash {\"command\": \"python -c \\\"\\nimport yaml, glob\\nfor f in glob.glob('config/*.yaml'):\\n    with open(f) as fh:\\n        d = yaml.safe_load(fh)\\n    print(f, d['features']['async_refunds'])\\n\\\"\"}",
+    "RESULT config\\dev.yaml False | config\\prod-apac.yaml False | config\\prod-eu.yaml True | config\\prod-us-east.yaml False | config\\prod-us-west.yaml False | config\\staging.yaml False",
+    "CALL write_file {\"content\": \"{\\n  \\\"environment\\\": \\\"prod-eu\\\",\\n  \\\"key\\\": \\\"features.async_refunds\\\"\\n}\\n\", \"path\": \"answer.json\"}",
+    "RESULT Wrote 66 chars to answer.json",
+    "CALL read_file {\"path\": \"answer.json\"}",
+    "RESULT 1\t{ | 2\t  \"environment\": \"prod-eu\", | 3\t  \"key\": \"features.async_refunds\" | 4\t}",
+    "SAY I have successfully solved the task and written the answer to `answer.json`."
+  ]
+}

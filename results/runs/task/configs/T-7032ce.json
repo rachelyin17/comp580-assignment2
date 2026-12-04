@@ -1,0 +1,25 @@
+{
+  "dataset": "configs",
+  "tid": "T-7032ce",
+  "seq": 8,
+  "pass": "task",
+  "model_requests": 0,
+  "input_tokens": 0,
+  "output_tokens": 0,
+  "tool_calls": 0,
+  "reused": true,
+  "lookup_seconds": 0.002426499966531992,
+  "error": null,
+  "decision": {
+    "reuse": true,
+    "matched": "H-f59756",
+    "similarity": 0.796875,
+    "reason": "verified duplicate"
+  },
+  "seconds": 0.002426499966531992,
+  "answer": {
+    "environment": "prod-us-east",
+    "value": "info"
+  },
+  "passed": true
+}

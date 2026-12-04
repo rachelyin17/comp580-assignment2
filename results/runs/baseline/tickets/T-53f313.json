@@ -1,0 +1,40 @@
+{
+  "dataset": "tickets",
+  "tid": "T-53f313",
+  "seq": 3,
+  "pass": "baseline",
+  "model_requests": 10,
+  "input_tokens": 174504,
+  "output_tokens": 286,
+  "tool_calls": 9,
+  "reused": false,
+  "lookup_seconds": 0.0,
+  "error": null,
+  "seconds": 7.185996499960311,
+  "answer": {
+    "resolution_id": "R-12"
+  },
+  "passed": true,
+  "content_stats": null,
+  "transcript": [
+    "CALL list_files {\"pattern\": \"*\"}",
+    "RESULT INSTRUCTIONS.md | history.jsonl | task.json",
+    "CALL read_file {\"path\": \"INSTRUCTIONS.md\"}",
+    "RESULT 1\t# Support ticket resolution | 2\t | 3\tYou are a support engineer. One ticket is in `task.json`; your job is to decide which catalogue | 4\tresolution applies and write it to `answer.json`. | 5\t | 6\t## Files in this directory | 7\t | 8\t- `INSTRUCTIONS.md`: this file. | 9\t- `history.jsonl`: one JSON object per line, e",
+    "CALL read_file {\"path\": \"task.json\"}",
+    "RESULT 1\t{ | 2\t  \"tid\": \"T-53f313\", | 3\t  \"seq\": 3, | 4\t  \"product\": \"CourierOS\", | 5\t  \"error_code\": \"E5218\", | 6\t  \"platform\": \"windows\", | 7\t  \"subject\": \"E-5218: TLS handshake failed on Windows\", | 8\t  \"body\": \"Hi, I'm using CourierOS 3.5.3 on Windows 11 24H2. Since the weekend, every time\\nI open the app, I get 'E-",
+    "CALL grep {\"pattern\": \"history.jsonl\", \"regex\": \"E-?5218\"}",
+    "RESULT (no matches for E-?5218)",
+    "CALL read_file {\"path\": \"history.jsonl\"}",
+    "RESULT 1\t{\"hid\": \"H-a3db45\", \"product\": \"SyncVault\", \"error_code\": \"E-1211\", \"platform\": \"windows\", \"resolution_id\": \"R-01\", \"subject\": \"E-1211: database locked on Windows\", \"body\": \"Hi, I'm using SyncVault 4.2.7 on Windows 11 23H2. Whenever I open the app since\\nthe weekend, the app shows 'E-1211: local d",
+    "CALL grep {\"regex\": \"E-?2185|E-?5218\", \"pattern\": \"history.jsonl\"}",
+    "RESULT history.jsonl:4: {\"hid\": \"H-44ca2e\", \"product\": \"ledgerline\", \"error_code\": \"e-2185\", \"platform\": \"macos\", \"resolution_id\": \"R-01\", \"subject\": \"E-2185: TLS handshake failed on macOS\", \"body\": \"Good morning. My setup i | history.jsonl:39: {\"hid\": \"H-9726d6\", \"product\": \"LedgerLine\", \"error_code\": \"E-21",
+    "CALL grep {\"pattern\": \"history.jsonl\", \"regex\": \"clock\"}",
+    "RESULT history.jsonl:8: {\"hid\": \"H-769322\", \"product\": \"MeshMail\", \"error_code\": \"E-3196\", \"platform\": \"macos\", \"resolution_id\": \"R-12\", \"subject\": \"E-3196: TLS handshake failed on macOS\", \"body\": \"Hello support team. We run | history.jsonl:37: {\"hid\": \"H-419317\", \"product\": \"CourierOS\", \"error_code\": \"E-514",
+    "CALL write_file {\"content\": \"{\\n  \\\"resolution_id\\\": \\\"R-12\\\"\\n}\\n\", \"path\": \"answer.json\"}",
+    "RESULT Wrote 30 chars to answer.json",
+    "CALL read_file {\"path\": \"answer.json\"}",
+    "RESULT 1\t{ | 2\t  \"resolution_id\": \"R-12\" | 3\t}",
+    "SAY I have successfully determined the correct catalogue resolution (`R-12`) for task `T-53f313` based on the error code `E-5218` (TLS handshake failed), platform (`windows`), and the story mentioning the system clock (`clock`), and written it to `answer.json`."
+  ]
+}

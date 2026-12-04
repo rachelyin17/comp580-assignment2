@@ -1,0 +1,53 @@
+{
+  "dataset": "code",
+  "tid": "T-2f07ad",
+  "seq": 8,
+  "pass": "combined",
+  "model_requests": 9,
+  "input_tokens": 27076,
+  "output_tokens": 237,
+  "tool_calls": 8,
+  "reused": false,
+  "lookup_seconds": 0.0041467000264674425,
+  "error": null,
+  "decision": {
+    "reuse": false,
+    "matched": "H-bb78f4",
+    "similarity": 0.8203125,
+    "reason": "validation key differs"
+  },
+  "seconds": 5.386166700045578,
+  "answer": {
+    "file": "adapters/square.py",
+    "value": 60
+  },
+  "passed": true,
+  "content_stats": {
+    "outputs": 7,
+    "exact": 0,
+    "diffed": 0,
+    "passthrough": 7,
+    "chars_in": 11438,
+    "chars_out": 11438,
+    "overhead_seconds": 0.08242090011481196
+  },
+  "transcript": [
+    "CALL list_files {\"pattern\": \"*\"}",
+    "RESULT INSTRUCTIONS.md | history.jsonl | task.json | adapters\\__init__.py | adapters\\adyen.py | adapters\\braintree.py | adapters\\checkout.py | adapters\\klarna.py | adapters\\mollie.py | adapters\\paypal.py | adapters\\square.py | adapters\\stripe.py | core\\__init__.py | core\\errors.py | core\\http.py | docs\\CONVENTIONS.md",
+    "CALL read_file {\"path\": \"task.json\"}",
+    "RESULT 1\t{ | 2\t  \"tid\": \"T-2f07ad\", | 3\t  \"seq\": 8, | 4\t  \"scenario\": \"sdk-1228\", | 5\t  \"kind\": \"timeout_drift\", | 6\t  \"target\": null, | 7\t  \"subject\": \"SDK-1228: which adapter uses a different timeout\", | 8\t  \"body\": \"Arjun Mehta (security) writing with a quick request. Rule R2 says every adapter\\nuses TIMEOUT_S = 10. ",
+    "CALL read_file {\"path\": \"INSTRUCTIONS.md\"}",
+    "RESULT 1\t# Convention audit of copy-pasted payment adapters | 2\t | 3\tYou are reviewing a payments SDK. One request about its adapters is in `task.json`; answer it from the | 4\tsource files in `adapters/`, `core/` and `docs/` and write the answer to `answer.json`. | 5\t | 6\t## Files in this directory | 7\t | 8\t- `INSTRUCTI",
+    "CALL grep {\"regex\": \"TIMEOUT_S\"}",
+    "RESULT history.jsonl:13: {\"hid\": \"H-7bfcd8\", \"scenario\": \"SDK1494\", \"kind\": \"timeout_drift\", \"target\": null, \"subject\": \"SDK-1494: which adapter uses a different timeout\", \"body\": \"Hi, Nora Lindqvist from the release team her | history.jsonl:17: {\"hid\": \"H-75c220\", \"scenario\": \"SDK1000\", \"kind\": \"timeout_dri",
+    "CALL read_file {\"path\": \"adapters/square.py\"}",
+    "RESULT 1\t\"\"\"Square payment adapter for the tollgate SDK. | 2\t | 3\tCopied from the shared adapter template; the retry, timeout and signing behaviour must stay | 4\tidentical across providers (docs/CONVENTIONS.md). Only names, URLs, headers and the | 5\tprovider's own decline codes are meant to differ. | 6\t\"\"\" | 7\t | 8\timpo",
+    "CALL write_file {\"content\": \"{\\n  \\\"file\\\": \\\"adapters/square.py\\\",\\n  \\\"value\\\": 60\\n}\\n\", \"path\": \"answer.json\"}",
+    "RESULT Wrote 50 chars to answer.json",
+    "CALL read_file {\"path\": \"answer.json\"}",
+    "RESULT 1\t{ | 2\t  \"file\": \"adapters/square.py\", | 3\t  \"value\": 60 | 4\t}",
+    "CALL bash {\"command\": \"python -c \\\"import json; json.load(open('answer.json'))\\\"\"}",
+    "RESULT (exit 0, no output)",
+    "SAY I have determined that `adapters/square.py` uses `TIMEOUT_S = 60`, which violates rule R2 (every adapter must use `TIMEOUT_S = 10`). The answer has been successfully written to `answer.json`."
+  ]
+}

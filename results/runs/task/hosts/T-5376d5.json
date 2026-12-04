@@ -1,0 +1,25 @@
+{
+  "dataset": "hosts",
+  "tid": "T-5376d5",
+  "seq": 6,
+  "pass": "task",
+  "model_requests": 0,
+  "input_tokens": 0,
+  "output_tokens": 0,
+  "tool_calls": 0,
+  "reused": true,
+  "lookup_seconds": 0.00395010004285723,
+  "error": null,
+  "decision": {
+    "reuse": true,
+    "matched": "T-f79c5b",
+    "similarity": 0.859375,
+    "reason": "verified duplicate"
+  },
+  "seconds": 0.00395010004285723,
+  "answer": {
+    "host": "cache-04",
+    "service": "ssh"
+  },
+  "passed": true
+}

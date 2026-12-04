@@ -1,0 +1,59 @@
+{
+  "dataset": "configs",
+  "tid": "T-602bce",
+  "seq": 7,
+  "pass": "combined",
+  "model_requests": 12,
+  "input_tokens": 115604,
+  "output_tokens": 1518,
+  "tool_calls": 11,
+  "reused": false,
+  "lookup_seconds": 0.004234299995005131,
+  "error": null,
+  "decision": {
+    "reuse": false,
+    "matched": "H-454d7a",
+    "similarity": 0.7265625,
+    "reason": "validation key differs"
+  },
+  "seconds": 10.657473600003868,
+  "answer": {
+    "environment": "canary",
+    "key": "cache.ttl_s"
+  },
+  "passed": true,
+  "content_stats": {
+    "outputs": 10,
+    "exact": 0,
+    "diffed": 0,
+    "passthrough": 10,
+    "chars_in": 37792,
+    "chars_out": 37792,
+    "overhead_seconds": 0.12573289987631142
+  },
+  "transcript": [
+    "CALL list_files {\"pattern\": \"*\"}",
+    "RESULT INSTRUCTIONS.md | history.jsonl | task.json | config\\POLICY.md | config\\canary.yaml | config\\dev.yaml | config\\dr.yaml | config\\prod-apac.yaml | config\\prod-eu.yaml | config\\prod-us-east.yaml | config\\prod-us-west.yaml | config\\staging.yaml | config\\test.yaml",
+    "CALL read_file {\"path\": \"INSTRUCTIONS.md\"}",
+    "RESULT 1\t# Configuration drift audit | 2\t | 3\tYou are a platform engineer. One request about a service's configuration is in `task.json`; answer it | 4\tfrom the files in `config/` and write the answer to `answer.json`. | 5\t | 6\t## Files in this directory | 7\t | 8\t- `INSTRUCTIONS.md`: this file. | 9\t- `task.json`: the requ",
+    "CALL read_file {\"path\": \"task.json\"}",
+    "RESULT 1\t{ | 2\t  \"tid\": \"T-602bce\", | 3\t  \"seq\": 7, | 4\t  \"scenario\": \"cfg-1836\", | 5\t  \"kind\": \"drift\", | 6\t  \"target\": null, | 7\t  \"subject\": \"CFG-1836: which environment drifted on a uniform key\", | 8\t  \"body\": \"Nora Lindqvist (QA) writing with a quick request. Please audit the shipping-api configs for drift:\\nfind t",
+    "CALL read_file {\"path\": \"history.jsonl\"}",
+    "RESULT 1\t{\"hid\": \"H-62eb72\", \"scenario\": \"CFG1684\", \"kind\": \"log_level_of\", \"target\": \"prod-apac\", \"subject\": \"CFG-1684: what log level does prod-apac use\", \"body\": \"Hi, Mei Lin from the support team here. Read the prod-apac configuration of shipping-api and report its logging level.\\n\\nIt is the value of ",
+    "CALL read_file {\"path\": \"config/POLICY.md\"}",
+    "RESULT 1\t# Configuration policy for shipping-api | 2\t | 3\tEvery environment under `config/` is generated from one template. The keys below must hold | 4\tthe same value in every environment; a difference on any of them is drift and is a defect. | 5\t | 6\t- `service.port` | 7\t- `service.request_timeout_ms` | 8\t- `service.m",
+    "CALL list_files {\"pattern\": \"config/*.yaml\"}",
+    "RESULT config\\canary.yaml | config\\dev.yaml | config\\dr.yaml | config\\prod-apac.yaml | config\\prod-eu.yaml | config\\prod-us-east.yaml | config\\prod-us-west.yaml | config\\staging.yaml | config\\test.yaml",
+    "CALL bash {\"command\": \"python -c \\\"\\nimport yaml, glob\\n\\nuniform_keys = [\\n    'service.port', 'service.request_timeout_ms', 'service.max_body_kb',\\n    'database.pool_size', 'database.statement_timeout_ms', '",
+    "RESULT File \"<string>\", line 26 |     env = fn.split('\\')[-1].replace('.yaml', '') |                                               ^ | SyntaxError: unterminated string literal (detected at line 26)",
+    "CALL bash {\"command\": \"python -c \\\"\\nimport yaml, glob, os\\n\\nuniform_keys = [\\n    'service.port', 'service.request_timeout_ms', 'service.max_body_kb',\\n    'database.pool_size', 'database.statement_timeout_ms",
+    "RESULT Key cache.ttl_s: {'canary': 900, 'dev': 300, 'dr': 300, 'prod-apac': 300, 'prod-eu': 300, 'prod-us-east': 300, 'prod-us-west': 300, 'staging': 300, 'test': 300} | Key tls.verify: {'canary': True, 'dev': True, 'dr': True, 'prod-apac': True, 'prod-eu': True, 'prod-us-east': True, 'prod-us-west': True, '",
+    "CALL bash {\"command\": \"python -c \\\"\\nimport yaml, glob, os\\n\\nuniform_keys = [\\n    'service.port', 'service.request_timeout_ms', 'service.max_body_kb',\\n    'database.pool_size', 'database.statement_timeout_ms",
+    "RESULT Drift candidate Key cache.ttl_s: {'canary': 900, 'dev': 300, 'dr': 300, 'prod-apac': 300, 'prod-eu': 300, 'prod-us-east': 300, 'prod-us-west': 300, 'staging': 300, 'test': 300} | Drift candidate Key tls.verify: {'canary': True, 'dev': True, 'dr': True, 'prod-apac': True, 'prod-eu': True, 'prod-us-east",
+    "CALL write_file {\"path\": \"answer.json\", \"content\": \"{\\n  \\\"environment\\\": \\\"canary\\\",\\n  \\\"key\\\": \\\"cache.ttl_s\\\"\\n}\\n\"}",
+    "RESULT Wrote 54 chars to answer.json",
+    "CALL read_file {\"path\": \"answer.json\"}",
+    "RESULT 1\t{ | 2\t  \"environment\": \"canary\", | 3\t  \"key\": \"cache.ttl_s\" | 4\t}",
+    "SAY Task solved successfully. Answer written to answer.json."
+  ]
+}

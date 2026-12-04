@@ -1,0 +1,29 @@
+{
+  "dataset": "citations",
+  "tid": "T-717be4",
+  "seq": 7,
+  "pass": "combined",
+  "model_requests": 0,
+  "input_tokens": 0,
+  "output_tokens": 0,
+  "tool_calls": 0,
+  "reused": true,
+  "lookup_seconds": 0.0008068999741226435,
+  "error": null,
+  "decision": {
+    "reuse": true,
+    "matched": "T-aeee29",
+    "similarity": 1.0,
+    "reason": "verified duplicate"
+  },
+  "seconds": 0.0008068999741226435,
+  "answer": {
+    "doi": "10.5555/sigmod.2024.4c04",
+    "status": "incorrect",
+    "wrong_fields": [
+      "authors",
+      "year"
+    ]
+  },
+  "passed": true
+}

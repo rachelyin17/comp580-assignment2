@@ -1,0 +1,24 @@
+{
+  "dataset": "revisions",
+  "tid": "T-64658e",
+  "seq": 5,
+  "pass": "combined",
+  "model_requests": 0,
+  "input_tokens": 0,
+  "output_tokens": 0,
+  "tool_calls": 0,
+  "reused": true,
+  "lookup_seconds": 0.0036004999419674277,
+  "error": null,
+  "decision": {
+    "reuse": true,
+    "matched": "T-5e8199",
+    "similarity": 1.0,
+    "reason": "verified duplicate"
+  },
+  "seconds": 0.0036004999419674277,
+  "answer": {
+    "revision": "v08"
+  },
+  "passed": true
+}

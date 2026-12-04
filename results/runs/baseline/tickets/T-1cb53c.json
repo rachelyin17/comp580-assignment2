@@ -1,0 +1,36 @@
+{
+  "dataset": "tickets",
+  "tid": "T-1cb53c",
+  "seq": 9,
+  "pass": "baseline",
+  "model_requests": 8,
+  "input_tokens": 107662,
+  "output_tokens": 182,
+  "tool_calls": 7,
+  "reused": false,
+  "lookup_seconds": 0.0,
+  "error": null,
+  "seconds": 5.097091900068335,
+  "answer": {
+    "resolution_id": "R-16"
+  },
+  "passed": true,
+  "content_stats": null,
+  "transcript": [
+    "CALL list_files {\"pattern\": \"*\"}",
+    "RESULT INSTRUCTIONS.md | history.jsonl | task.json",
+    "CALL read_file {\"path\": \"task.json\"}",
+    "RESULT 1\t{ | 2\t  \"tid\": \"T-1cb53c\", | 3\t  \"seq\": 9, | 4\t  \"product\": \"CourierOS\", | 5\t  \"error_code\": \"E-5403\", | 6\t  \"platform\": \"linux\", | 7\t  \"subject\": \"E-5403: totals mismatch on Linux\", | 8\t  \"body\": \"Hello support team. We run CourierOS 3.5.5 on Fedora 41.\\nStarting Tuesday, the moment I export the report a dialo",
+    "CALL read_file {\"path\": \"INSTRUCTIONS.md\"}",
+    "RESULT 1\t# Support ticket resolution | 2\t | 3\tYou are a support engineer. One ticket is in `task.json`; your job is to decide which catalogue | 4\tresolution applies and write it to `answer.json`. | 5\t | 6\t## Files in this directory | 7\t | 8\t- `INSTRUCTIONS.md`: this file. | 9\t- `history.jsonl`: one JSON object per line, e",
+    "CALL grep {\"pattern\": \"history.jsonl\", \"regex\": \"E-5403\"}",
+    "RESULT history.jsonl:31: {\"hid\": \"H-b97144\", \"product\": \"CourierOS\", \"error_code\": \"E5403\", \"platform\": \"macos\", \"resolution_id\": \"R-05\", \"subject\": \"E-5403: totals mismatch on macOS\", \"body\": \"Hi, I'm using CourierOS 3.5.4 o | history.jsonl:40: {\"hid\": \"H-6e0858\", \"product\": \"CourierOS\", \"error_code\": \"E-54",
+    "CALL read_file {\"path\": \"history.jsonl\"}",
+    "RESULT 1\t{\"hid\": \"H-a3db45\", \"product\": \"SyncVault\", \"error_code\": \"E-1211\", \"platform\": \"windows\", \"resolution_id\": \"R-01\", \"subject\": \"E-1211: database locked on Windows\", \"body\": \"Hi, I'm using SyncVault 4.2.7 on Windows 11 23H2. Whenever I open the app since\\nthe weekend, the app shows 'E-1211: local d",
+    "CALL write_file {\"content\": \"{\\n  \\\"resolution_id\\\": \\\"R-16\\\"\\n}\\n\", \"path\": \"answer.json\"}",
+    "RESULT Wrote 30 chars to answer.json",
+    "CALL read_file {\"path\": \"answer.json\"}",
+    "RESULT 1\t{ | 2\t  \"resolution_id\": \"R-16\" | 3\t}",
+    "SAY Resolved ticket T-1cb53c with resolution R-16 and wrote the answer to answer.json."
+  ]
+}

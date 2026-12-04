@@ -1,0 +1,25 @@
+{
+  "dataset": "docs",
+  "tid": "T-a24d3d",
+  "seq": 3,
+  "pass": "task",
+  "model_requests": 0,
+  "input_tokens": 0,
+  "output_tokens": 0,
+  "tool_calls": 0,
+  "reused": true,
+  "lookup_seconds": 0.009931899956427515,
+  "error": null,
+  "decision": {
+    "reuse": true,
+    "matched": "H-89e51b",
+    "similarity": 1.0,
+    "reason": "verified duplicate"
+  },
+  "seconds": 0.009931899956427515,
+  "answer": {
+    "category": "incident-open",
+    "duplicate_of": "H-89e51b"
+  },
+  "passed": true
+}

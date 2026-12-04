@@ -1,0 +1,25 @@
+{
+  "dataset": "docs",
+  "tid": "T-71db26",
+  "seq": 8,
+  "pass": "combined",
+  "model_requests": 0,
+  "input_tokens": 0,
+  "output_tokens": 0,
+  "tool_calls": 0,
+  "reused": true,
+  "lookup_seconds": 0.007292800000868738,
+  "error": null,
+  "decision": {
+    "reuse": true,
+    "matched": "H-1e38c7",
+    "similarity": 0.90625,
+    "reason": "verified duplicate"
+  },
+  "seconds": 0.007292800000868738,
+  "answer": {
+    "category": "policy-final",
+    "duplicate_of": "H-1e38c7"
+  },
+  "passed": true
+}

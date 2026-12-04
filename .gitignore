@@ -1,0 +1,25 @@
+# provided by the course (graders have their own copies)
+Assignment2_COMP_580-main/
+Spartacus-main/
+Assignment_2_480_580_Fall2026.pdf
+
+# not part of the submission
+REPORT.md
+experiments/run_offline.py
+
+# large / superseded experiment files
+results/work/
+results/runs_free_tier/
+results/log_baseline.txt
+results/log_content.txt
+results/offline_results.json
+
+# generated outputs (rebuilt by experiments/evaluate.py)
+results/summary.json
+results/summary.md
+results/threshold_replay.json
+
+# python cache and secrets
+__pycache__/
+*.pyc
+.env

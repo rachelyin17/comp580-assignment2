@@ -1,0 +1,25 @@
+{
+  "dataset": "docs",
+  "tid": "T-daca19",
+  "seq": 4,
+  "pass": "combined",
+  "model_requests": 0,
+  "input_tokens": 0,
+  "output_tokens": 0,
+  "tool_calls": 0,
+  "reused": true,
+  "lookup_seconds": 0.005324600031599402,
+  "error": null,
+  "decision": {
+    "reuse": true,
+    "matched": "T-8a000c",
+    "similarity": 0.265625,
+    "reason": "verified duplicate"
+  },
+  "seconds": 0.005324600031599402,
+  "answer": {
+    "category": "policy-final",
+    "duplicate_of": null
+  },
+  "passed": true
+}

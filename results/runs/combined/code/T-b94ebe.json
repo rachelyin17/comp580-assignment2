@@ -1,0 +1,25 @@
+{
+  "dataset": "code",
+  "tid": "T-b94ebe",
+  "seq": 5,
+  "pass": "combined",
+  "model_requests": 0,
+  "input_tokens": 0,
+  "output_tokens": 0,
+  "tool_calls": 0,
+  "reused": true,
+  "lookup_seconds": 0.004674299969337881,
+  "error": null,
+  "decision": {
+    "reuse": true,
+    "matched": "T-17d305",
+    "similarity": 0.1171875,
+    "reason": "verified duplicate"
+  },
+  "seconds": 0.004674299969337881,
+  "answer": {
+    "file": "adapters/paypal.py",
+    "function": "_request"
+  },
+  "passed": true
+}

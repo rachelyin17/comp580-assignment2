@@ -1,0 +1,25 @@
+{
+  "dataset": "hosts",
+  "tid": "T-25de18",
+  "seq": 3,
+  "pass": "combined",
+  "model_requests": 0,
+  "input_tokens": 0,
+  "output_tokens": 0,
+  "tool_calls": 0,
+  "reused": true,
+  "lookup_seconds": 0.0026311000110581517,
+  "error": null,
+  "decision": {
+    "reuse": true,
+    "matched": "H-8d4acb",
+    "similarity": 0.234375,
+    "reason": "verified duplicate"
+  },
+  "seconds": 0.0026311000110581517,
+  "answer": {
+    "host": "cache-02",
+    "parameter": "net.ipv4.tcp_keepalive_time"
+  },
+  "passed": true
+}

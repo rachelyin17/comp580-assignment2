@@ -1,0 +1,44 @@
+{
+  "dataset": "tickets",
+  "tid": "T-a1baca",
+  "seq": 2,
+  "pass": "task",
+  "model_requests": 9,
+  "input_tokens": 34196,
+  "output_tokens": 235,
+  "tool_calls": 8,
+  "reused": false,
+  "lookup_seconds": 0.004019999993033707,
+  "error": null,
+  "decision": {
+    "reuse": false,
+    "matched": "H-06ce87",
+    "similarity": 0.28125,
+    "reason": "same key but similarity 0.28 < 0.65"
+  },
+  "seconds": 5.203075700090267,
+  "answer": {
+    "resolution_id": "R-20"
+  },
+  "passed": true,
+  "content_stats": null,
+  "transcript": [
+    "CALL list_files {\"pattern\": \"*\"}",
+    "RESULT INSTRUCTIONS.md | history.jsonl | task.json",
+    "CALL read_file {\"path\": \"INSTRUCTIONS.md\"}",
+    "RESULT 1\t# Support ticket resolution | 2\t | 3\tYou are a support engineer. One ticket is in `task.json`; your job is to decide which catalogue | 4\tresolution applies and write it to `answer.json`. | 5\t | 6\t## Files in this directory | 7\t | 8\t- `INSTRUCTIONS.md`: this file. | 9\t- `history.jsonl`: one JSON object per line, e",
+    "CALL read_file {\"path\": \"task.json\"}",
+    "RESULT 1\t{ | 2\t  \"tid\": \"T-a1baca\", | 3\t  \"seq\": 2, | 4\t  \"product\": \"SyncVault\", | 5\t  \"error_code\": \"E-1211\", | 6\t  \"platform\": \"windows\", | 7\t  \"subject\": \"E-1211: database locked on Windows\", | 8\t  \"body\": \"Good morning. My setup is SyncVault 4.2.7, Windows 11 23H2. Starting the\\nweekend, the moment I open the app a",
+    "CALL grep {\"regex\": \"E-1211\", \"pattern\": \"history.jsonl\"}",
+    "RESULT history.jsonl:1: {\"hid\": \"H-a3db45\", \"product\": \"SyncVault\", \"error_code\": \"E-1211\", \"platform\": \"windows\", \"resolution_id\": \"R-01\", \"subject\": \"E-1211: database locked on Windows\", \"body\": \"Hi, I'm using SyncVault 4. | history.jsonl:20: {\"hid\": \"H-a1e901\", \"product\": \"SyncVault\", \"error_code\": \"E-121",
+    "CALL grep {\"regex\": \"network drive\", \"pattern\": \"history.jsonl\"}",
+    "RESULT history.jsonl:91: {\"hid\": \"H-34d4de\", \"product\": \"SyncVault\", \"error_code\": \"E-1211\", \"platform\": \"windows\", \"resolution_id\": \"R-20\", \"subject\": \"E-1211: database locked on Windows\", \"body\": \"Hi, I'm using SyncVault 4.",
+    "CALL bash {\"command\": \"python -c \\\"import json; [print(json.loads(line)) for line in open('history.jsonl') if 'E-1211' in line and 'windows' in line]\\\"\"}",
+    "RESULT {'hid': 'H-a3db45', 'product': 'SyncVault', 'error_code': 'E-1211', 'platform': 'windows', 'resolution_id': 'R-01', 'subject': 'E-1211: database locked on Windows', 'body': \"Hi, I'm using SyncVault 4.2.7 on Windows 11 23H2. Whenever I open the app since\\nthe weekend, the app shows 'E-1211: local dat",
+    "CALL write_file {\"content\": \"{\\\"resolution_id\\\": \\\"R-20\\\"}\\n\", \"path\": \"answer.json\"}",
+    "RESULT Wrote 26 chars to answer.json",
+    "CALL read_file {\"path\": \"answer.json\"}",
+    "RESULT 1\t{\"resolution_id\": \"R-20\"}",
+    "SAY I have solved the task and written `answer.json` with resolution `R-20`."
+  ]
+}

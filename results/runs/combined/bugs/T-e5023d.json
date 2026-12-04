@@ -1,0 +1,51 @@
+{
+  "dataset": "bugs",
+  "tid": "T-e5023d",
+  "seq": 6,
+  "pass": "combined",
+  "model_requests": 8,
+  "input_tokens": 24790,
+  "output_tokens": 201,
+  "tool_calls": 7,
+  "reused": false,
+  "lookup_seconds": 0.008103600004687905,
+  "error": null,
+  "decision": {
+    "reuse": false,
+    "matched": "H-d806c4",
+    "similarity": 0.2421875,
+    "reason": "validation key differs"
+  },
+  "seconds": 4.880400800029747,
+  "answer": {
+    "component": "auth",
+    "root_cause": "RC-16"
+  },
+  "passed": true,
+  "content_stats": {
+    "outputs": 6,
+    "exact": 0,
+    "diffed": 0,
+    "passthrough": 6,
+    "chars_in": 8294,
+    "chars_out": 8294,
+    "overhead_seconds": 0.04470790002960712
+  },
+  "transcript": [
+    "CALL list_files {\"pattern\": \"*\"}",
+    "RESULT INSTRUCTIONS.md | history.jsonl | task.json",
+    "CALL read_file {\"path\": \"INSTRUCTIONS.md\"}",
+    "RESULT 1\t# Bug triage for Lattice | 2\t | 3\tYou are the on-call triager for Lattice, a desktop application. One bug report is in `task.json`; | 4\tyour job is to decide which component owns it and which root cause explains it, and to write | 5\tboth to `answer.json`. | 6\t | 7\t## Files in this directory | 8\t | 9\t- `INSTRUCTIO",
+    "CALL read_file {\"path\": \"task.json\"}",
+    "RESULT 1\t{ | 2\t  \"tid\": \"T-e5023d\", | 3\t  \"seq\": 6, | 4\t  \"exception\": \"ConnectionError\", | 5\t  \"top_frame\": \"lattice.auth.oauth.callback\", | 6\t  \"version\": \"3.1.6\", | 7\t  \"title\": \"ConnectionError in oauth.callback when refreshing an expired session\", | 8\t  \"body\": \"ENVIRONMENT:\\n\\nRunning Lattice 3.1.6 on Ubuntu 24.04",
+    "CALL grep {\"regex\": \"lattice\\\\.auth\\\\.oauth\\\\.callback\", \"pattern\": \"lattice\\\\.auth\\\\.oauth\\\\.callback\"}",
+    "RESULT (no matches for lattice\\.auth\\.oauth\\.callback)",
+    "CALL grep {\"regex\": \"ConnectionError\", \"pattern\": \"ConnectionError\"}",
+    "RESULT (no matches for ConnectionError)",
+    "CALL write_file {\"path\": \"answer.json\", \"content\": \"{\\n  \\\"component\\\": \\\"auth\\\",\\n  \\\"root_cause\\\": \\\"RC-16\\\"\\n}\\n\"}",
+    "RESULT Wrote 51 chars to answer.json",
+    "CALL read_file {\"path\": \"answer.json\"}",
+    "RESULT 1\t{ | 2\t  \"component\": \"auth\", | 3\t  \"root_cause\": \"RC-16\" | 4\t}",
+    "SAY I have determined the component and root cause for the bug reported in `task.json`, and written the results to `answer.json`."
+  ]
+}

@@ -1,0 +1,25 @@
+{
+  "dataset": "configs",
+  "tid": "T-f8c0a6",
+  "seq": 10,
+  "pass": "task",
+  "model_requests": 0,
+  "input_tokens": 0,
+  "output_tokens": 0,
+  "tool_calls": 0,
+  "reused": true,
+  "lookup_seconds": 0.0021793999476358294,
+  "error": null,
+  "decision": {
+    "reuse": true,
+    "matched": "H-fb9dfe",
+    "similarity": 0.1875,
+    "reason": "verified duplicate"
+  },
+  "seconds": 0.0021793999476358294,
+  "answer": {
+    "environment": "canary",
+    "value": "info"
+  },
+  "passed": true
+}
