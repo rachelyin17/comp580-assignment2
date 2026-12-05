@@ -1,0 +1,40 @@
+{
+  "dataset": "tickets",
+  "tid": "T-bbf2cf",
+  "seq": 23,
+  "pass": "task",
+  "model_requests": 7,
+  "input_tokens": 20499,
+  "output_tokens": 186,
+  "tool_calls": 6,
+  "reused": false,
+  "lookup_seconds": 0.008914700010791421,
+  "error": null,
+  "decision": {
+    "reuse": false,
+    "matched": "H-7b7ec1",
+    "similarity": 0.265625,
+    "reason": "validation key differs"
+  },
+  "seconds": 3.870013299980201,
+  "answer": {
+    "resolution_id": "R-05"
+  },
+  "passed": false,
+  "content_stats": null,
+  "transcript": [
+    "CALL list_files {\"pattern\": \"*\"}",
+    "RESULT INSTRUCTIONS.md | history.jsonl | task.json",
+    "CALL read_file {\"path\": \"INSTRUCTIONS.md\"}",
+    "RESULT 1\t# Support ticket resolution | 2\t | 3\tYou are a support engineer. One ticket is in `task.json`; your job is to decide which catalogue | 4\tresolution applies and write it to `answer.json`. | 5\t | 6\t## Files in this directory | 7\t | 8\t- `INSTRUCTIONS.md`: this file. | 9\t- `history.jsonl`: one JSON object per line, e",
+    "CALL read_file {\"path\": \"task.json\"}",
+    "RESULT 1\t{ | 2\t  \"tid\": \"T-bbf2cf\", | 3\t  \"seq\": 23, | 4\t  \"product\": \"syncvault\", | 5\t  \"error_code\": \"e-1248\", | 6\t  \"platform\": \"android\", | 7\t  \"subject\": \"E-1248: upload stalls on Android\", | 8\t  \"body\": \"Good morning. My setup is SyncVault 4.2.5, Android 15 (Pixel 8). Whenever I start a sync since Monday, the app ",
+    "CALL grep {\"pattern\": \"history.jsonl\", \"regex\": \"e-1248\"}",
+    "RESULT (no matches for e-1248)",
+    "CALL write_file {\"content\": \"{\\n  \\\"resolution_id\\\": \\\"R-05\\\"\\n}\\n\", \"path\": \"answer.json\"}",
+    "RESULT Wrote 30 chars to answer.json",
+    "CALL read_file {\"path\": \"answer.json\"}",
+    "RESULT 1\t{ | 2\t  \"resolution_id\": \"R-05\" | 3\t}",
+    "SAY Solved task by identifying error code `e-1248` (\"upload stalled at 0 bytes/s\") and matching cue \"update\" with Android platform exception (`R-05`). Written to `answer.json`."
+  ]
+}

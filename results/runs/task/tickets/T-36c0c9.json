@@ -1,0 +1,24 @@
+{
+  "dataset": "tickets",
+  "tid": "T-36c0c9",
+  "seq": 36,
+  "pass": "task",
+  "model_requests": 0,
+  "input_tokens": 0,
+  "output_tokens": 0,
+  "tool_calls": 0,
+  "reused": true,
+  "lookup_seconds": 0.006806100020185113,
+  "error": null,
+  "decision": {
+    "reuse": true,
+    "matched": "T-879895",
+    "similarity": 1.0,
+    "reason": "verified duplicate"
+  },
+  "seconds": 0.006806100020185113,
+  "answer": {
+    "resolution_id": "R-12"
+  },
+  "passed": true
+}

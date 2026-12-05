@@ -1,0 +1,54 @@
+{
+  "dataset": "tickets",
+  "tid": "T-2230de",
+  "seq": 62,
+  "pass": "combined",
+  "model_requests": 10,
+  "input_tokens": 32588,
+  "output_tokens": 228,
+  "tool_calls": 9,
+  "reused": false,
+  "lookup_seconds": 0.00697400001809001,
+  "error": null,
+  "decision": {
+    "reuse": false,
+    "matched": "H-2ce382",
+    "similarity": 0.40625,
+    "reason": "validation key differs"
+  },
+  "seconds": 42.313895700033754,
+  "answer": {
+    "resolution_id": "R-22"
+  },
+  "passed": true,
+  "content_stats": {
+    "outputs": 8,
+    "exact": 0,
+    "diffed": 0,
+    "passthrough": 8,
+    "chars_in": 7736,
+    "chars_out": 7736,
+    "overhead_seconds": 0.07514549978077412
+  },
+  "transcript": [
+    "CALL list_files {\"pattern\": \"*\"}",
+    "RESULT INSTRUCTIONS.md | history.jsonl | task.json",
+    "CALL read_file {\"path\": \"INSTRUCTIONS.md\"}",
+    "RESULT 1\t# Support ticket resolution | 2\t | 3\tYou are a support engineer. One ticket is in `task.json`; your job is to decide which catalogue | 4\tresolution applies and write it to `answer.json`. | 5\t | 6\t## Files in this directory | 7\t | 8\t- `INSTRUCTIONS.md`: this file. | 9\t- `history.jsonl`: one JSON object per line, e",
+    "CALL read_file {\"path\": \"task.json\"}",
+    "RESULT 1\t{ | 2\t  \"tid\": \"T-2230de\", | 3\t  \"seq\": 62, | 4\t  \"product\": \"syncvault\", | 5\t  \"error_code\": \"e-1248\", | 6\t  \"platform\": \"windows\", | 7\t  \"subject\": \"E-1248: upload stalls on Windows\", | 8\t  \"body\": \"Hi, I'm using SyncVault 4.2.3 on Windows 11 24H2. Whenever I upload a file since Tuesday, the app\\nshows 'E-124",
+    "CALL grep {\"pattern\": \"e-1248\", \"regex\": \"e-1248\"}",
+    "RESULT (no matches for e-1248)",
+    "CALL grep {\"pattern\": \"E-1248\", \"regex\": \"E-1248\"}",
+    "RESULT (no matches for E-1248)",
+    "CALL grep {\"pattern\": \"upload stalled\", \"regex\": \"upload stalled\"}",
+    "RESULT (no matches for upload stalled)",
+    "CALL grep {\"pattern\": \"battery-saver\", \"regex\": \"battery-saver\"}",
+    "RESULT (no matches for battery-saver)",
+    "CALL write_file {\"content\": \"{\\\"resolution_id\\\": \\\"R-22\\\"}\\n\", \"path\": \"answer.json\"}",
+    "RESULT Wrote 26 chars to answer.json",
+    "CALL read_file {\"path\": \"answer.json\"}",
+    "RESULT 1\t{\"resolution_id\": \"R-22\"}",
+    "SAY I have successfully resolved the task and written the answer to `answer.json`."
+  ]
+}

@@ -1,0 +1,44 @@
+{
+  "dataset": "tickets",
+  "tid": "T-f72345",
+  "seq": 20,
+  "pass": "content",
+  "model_requests": 8,
+  "input_tokens": 109405,
+  "output_tokens": 189,
+  "tool_calls": 7,
+  "reused": false,
+  "lookup_seconds": 0.0,
+  "error": null,
+  "seconds": 6.433579999953508,
+  "answer": {
+    "resolution_id": "R-12"
+  },
+  "passed": true,
+  "content_stats": {
+    "outputs": 6,
+    "exact": 0,
+    "diffed": 0,
+    "passthrough": 6,
+    "chars_in": 91897,
+    "chars_out": 91897,
+    "overhead_seconds": 0.2734612999483943
+  },
+  "transcript": [
+    "CALL list_files {\"pattern\": \"*\"}",
+    "RESULT INSTRUCTIONS.md | history.jsonl | task.json",
+    "CALL read_file {\"path\": \"INSTRUCTIONS.md\"}",
+    "RESULT 1\t# Support ticket resolution | 2\t | 3\tYou are a support engineer. One ticket is in `task.json`; your job is to decide which catalogue | 4\tresolution applies and write it to `answer.json`. | 5\t | 6\t## Files in this directory | 7\t | 8\t- `INSTRUCTIONS.md`: this file. | 9\t- `history.jsonl`: one JSON object per line, e",
+    "CALL read_file {\"path\": \"task.json\"}",
+    "RESULT 1\t{ | 2\t  \"tid\": \"T-f72345\", | 3\t  \"seq\": 20, | 4\t  \"product\": \"MeshMail\", | 5\t  \"error_code\": \"E-3196\", | 6\t  \"platform\": \"macos\", | 7\t  \"subject\": \"E-3196: TLS handshake failed on macOS\", | 8\t  \"body\": \"Good forenoon. My setup is MeshMail 2.8.8, macOS 14.7. Whenever I open the app\\nsince this forenoon, the app ",
+    "CALL grep {\"pattern\": \"history.jsonl\", \"regex\": \"E-3196\"}",
+    "RESULT history.jsonl:5: {\"hid\": \"H-3d382d\", \"product\": \"MeshMail\", \"error_code\": \"E-3196\", \"platform\": \"macos\", \"resolution_id\": \"R-15\", \"subject\": \"E-3196: TLS handshake failed on macOS\", \"body\": \"Hello support team. We run | history.jsonl:8: {\"hid\": \"H-769322\", \"product\": \"MeshMail\", \"error_code\": \"E-3196\"",
+    "CALL read_file {\"path\": \"history.jsonl\"}",
+    "RESULT 1\t{\"hid\": \"H-a3db45\", \"product\": \"SyncVault\", \"error_code\": \"E-1211\", \"platform\": \"windows\", \"resolution_id\": \"R-01\", \"subject\": \"E-1211: database locked on Windows\", \"body\": \"Hi, I'm using SyncVault 4.2.7 on Windows 11 23H2. Whenever I open the app since\\nthe weekend, the app shows 'E-1211: local d",
+    "CALL write_file {\"content\": \"{\\n  \\\"resolution_id\\\": \\\"R-12\\\"\\n}\\n\", \"path\": \"answer.json\"}",
+    "RESULT Wrote 30 chars to answer.json",
+    "CALL read_file {\"path\": \"answer.json\"}",
+    "RESULT 1\t{ | 2\t  \"resolution_id\": \"R-12\" | 3\t}",
+    "SAY Task complete. Wrote R-12 to answer.json based on history record H-769322 and INSTRUCTIONS.md."
+  ]
+}

@@ -1,0 +1,25 @@
+{
+  "dataset": "code",
+  "tid": "T-6e2474",
+  "seq": 34,
+  "pass": "combined",
+  "model_requests": 0,
+  "input_tokens": 0,
+  "output_tokens": 0,
+  "tool_calls": 0,
+  "reused": true,
+  "lookup_seconds": 0.004648100002668798,
+  "error": null,
+  "decision": {
+    "reuse": true,
+    "matched": "H-56a90b",
+    "similarity": 0.6484375,
+    "reason": "verified duplicate"
+  },
+  "seconds": 0.004648100002668798,
+  "answer": {
+    "file": "adapters/braintree.py",
+    "value": "https://api.braintreegateway.com/v2"
+  },
+  "passed": true
+}

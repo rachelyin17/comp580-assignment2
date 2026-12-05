@@ -1,0 +1,25 @@
+{
+  "dataset": "bugs",
+  "tid": "T-eaa2bc",
+  "seq": 26,
+  "pass": "combined",
+  "model_requests": 0,
+  "input_tokens": 0,
+  "output_tokens": 0,
+  "tool_calls": 0,
+  "reused": true,
+  "lookup_seconds": 0.005959199974313378,
+  "error": null,
+  "decision": {
+    "reuse": true,
+    "matched": "H-21c50e",
+    "similarity": 0.859375,
+    "reason": "verified duplicate"
+  },
+  "seconds": 0.005959199974313378,
+  "answer": {
+    "component": "scheduler",
+    "root_cause": "RC-02"
+  },
+  "passed": true
+}

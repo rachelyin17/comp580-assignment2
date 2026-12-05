@@ -1,0 +1,55 @@
+{
+  "dataset": "bugs",
+  "tid": "T-666d30",
+  "seq": 30,
+  "pass": "combined",
+  "model_requests": 10,
+  "input_tokens": 150121,
+  "output_tokens": 244,
+  "tool_calls": 9,
+  "reused": false,
+  "lookup_seconds": 0.012406000052578747,
+  "error": null,
+  "decision": {
+    "reuse": false,
+    "matched": "H-978235",
+    "similarity": 0.296875,
+    "reason": "validation key differs"
+  },
+  "seconds": 6.970670400070958,
+  "answer": {
+    "component": "networking",
+    "root_cause": "RC-09"
+  },
+  "passed": true,
+  "content_stats": {
+    "outputs": 8,
+    "exact": 0,
+    "diffed": 0,
+    "passthrough": 8,
+    "chars_in": 131036,
+    "chars_out": 131036,
+    "overhead_seconds": 0.5396341999294236
+  },
+  "transcript": [
+    "CALL list_files {\"pattern\": \"*\"}",
+    "RESULT INSTRUCTIONS.md | history.jsonl | task.json",
+    "CALL read_file {\"path\": \"task.json\"}",
+    "RESULT 1\t{ | 2\t  \"tid\": \"T-666d30\", | 3\t  \"seq\": 30, | 4\t  \"exception\": \"OSError\", | 5\t  \"top_frame\": \"lattice/net/socket.py::connect\", | 6\t  \"version\": \"3.0.2\", | 7\t  \"title\": \"socket.connect raises oserror when dragging a file into a record\", | 8\t  \"body\": \"## Environment\\n\\nLattice version 3.0.2; operating system Ubu",
+    "CALL read_file {\"path\": \"INSTRUCTIONS.md\"}",
+    "RESULT 1\t# Bug triage for Lattice | 2\t | 3\tYou are the on-call triager for Lattice, a desktop application. One bug report is in `task.json`; | 4\tyour job is to decide which component owns it and which root cause explains it, and to write | 5\tboth to `answer.json`. | 6\t | 7\t## Files in this directory | 8\t | 9\t- `INSTRUCTIO",
+    "CALL grep {\"regex\": \".*\", \"pattern\": \"lattice/net/socket\\\\.py::connect\"}",
+    "RESULT (no matches for .*)",
+    "CALL grep {\"pattern\": \"socket\\\\.py::connect\", \"regex\": \".*\"}",
+    "RESULT (no matches for .*)",
+    "CALL grep {\"regex\": \".*\", \"pattern\": \"connect\"}",
+    "RESULT (no matches for .*)",
+    "CALL read_file {\"path\": \"history.jsonl\"}",
+    "RESULT 1\t{\"hid\": \"H-333799\", \"exception\": \"KeyError\", \"top_frame\": \"lattice/core/settings.py::merge\", \"version\": \"3.2.1\", \"component\": \"config\", \"root_cause\": \"RC-05\", \"title\": \"Settings.merge Raises KeyError When Opening The Preferences\", \"body\": \"## Environment\\n\\nLattice version 3.2.1; operating system ",
+    "CALL write_file {\"content\": \"{\\n  \\\"component\\\": \\\"networking\\\",\\n  \\\"root_cause\\\": \\\"RC-09\\\"\\n}\\n\", \"path\": \"answer.json\"}",
+    "RESULT Wrote 57 chars to answer.json",
+    "CALL read_file {\"path\": \"answer.json\"}",
+    "RESULT 1\t{ | 2\t  \"component\": \"networking\", | 3\t  \"root_cause\": \"RC-09\" | 4\t}",
+    "SAY I have successfully triaged the bug from `task.json`, matched it according to the instructions and history records, and written the final answer to `answer.json`."
+  ]
+}

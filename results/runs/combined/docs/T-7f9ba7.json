@@ -1,0 +1,25 @@
+{
+  "dataset": "docs",
+  "tid": "T-7f9ba7",
+  "seq": 49,
+  "pass": "combined",
+  "model_requests": 0,
+  "input_tokens": 0,
+  "output_tokens": 0,
+  "tool_calls": 0,
+  "reused": true,
+  "lookup_seconds": 0.011661199969239533,
+  "error": null,
+  "decision": {
+    "reuse": true,
+    "matched": "H-c412fe",
+    "similarity": 1.0,
+    "reason": "verified duplicate"
+  },
+  "seconds": 0.011661199969239533,
+  "answer": {
+    "category": "policy-draft",
+    "duplicate_of": "H-c412fe"
+  },
+  "passed": true
+}

@@ -1,0 +1,50 @@
+{
+  "dataset": "tickets",
+  "tid": "T-aeb269",
+  "seq": 24,
+  "pass": "combined",
+  "model_requests": 8,
+  "input_tokens": 26864,
+  "output_tokens": 204,
+  "tool_calls": 7,
+  "reused": false,
+  "lookup_seconds": 0.008937099948525429,
+  "error": null,
+  "decision": {
+    "reuse": false,
+    "matched": "T-1fa375",
+    "similarity": 0.7734375,
+    "reason": "validation key differs"
+  },
+  "seconds": 4.9054773999378085,
+  "answer": {
+    "resolution_id": "R-22"
+  },
+  "passed": true,
+  "content_stats": {
+    "outputs": 6,
+    "exact": 0,
+    "diffed": 0,
+    "passthrough": 6,
+    "chars_in": 9399,
+    "chars_out": 9399,
+    "overhead_seconds": 0.07911910000257194
+  },
+  "transcript": [
+    "CALL list_files {\"pattern\": \"*\"}",
+    "RESULT INSTRUCTIONS.md | history.jsonl | task.json",
+    "CALL read_file {\"path\": \"INSTRUCTIONS.md\"}",
+    "RESULT 1\t# Support ticket resolution | 2\t | 3\tYou are a support engineer. One ticket is in `task.json`; your job is to decide which catalogue | 4\tresolution applies and write it to `answer.json`. | 5\t | 6\t## Files in this directory | 7\t | 8\t- `INSTRUCTIONS.md`: this file. | 9\t- `history.jsonl`: one JSON object per line, e",
+    "CALL read_file {\"path\": \"task.json\"}",
+    "RESULT 1\t{ | 2\t  \"tid\": \"T-aeb269\", | 3\t  \"seq\": 24, | 4\t  \"product\": \"PixelForge\", | 5\t  \"error_code\": \"E-4355\", | 6\t  \"platform\": \"linux\", | 7\t  \"subject\": \"E-4355: crash on launch on Linux\", | 8\t  \"body\": \"Hello support team. We run PixelForge 6.0.6 on Ubuntu 24.04. Starting this\\nmorning, the moment I open the app a",
+    "CALL grep {\"regex\": \"E-4355\", \"pattern\": \"history.jsonl\"}",
+    "RESULT history.jsonl:2: {\"hid\": \"H-e38c47\", \"product\": \"pixelforge\", \"error_code\": \"e-4355\", \"platform\": \"macos\", \"resolution_id\": \"R-05\", \"subject\": \"E-4355: crash on launch on macOS\", \"body\": \"Good morning. My setup is Pix | history.jsonl:101: {\"hid\": \"H-927324\", \"product\": \"pixelforge\", \"error_code\": \"e-4",
+    "CALL grep {\"pattern\": \"history.jsonl\", \"regex\": \"scaling\"}",
+    "RESULT history.jsonl:2: {\"hid\": \"H-e38c47\", \"product\": \"pixelforge\", \"error_code\": \"e-4355\", \"platform\": \"macos\", \"resolution_id\": \"R-05\", \"subject\": \"E-4355: crash on launch on macOS\", \"body\": \"Good morning. My setup is Pix | history.jsonl:17: {\"hid\": \"H-3de529\", \"product\": \"courieros\", \"error_code\": \"e-536",
+    "CALL write_file {\"content\": \"{\\\"resolution_id\\\": \\\"R-22\\\"}\", \"path\": \"answer.json\"}",
+    "RESULT Wrote 25 chars to answer.json",
+    "CALL read_file {\"path\": \"answer.json\"}",
+    "RESULT 1\t{\"resolution_id\": \"R-22\"}",
+    "SAY I have resolved the ticket by matching the error code and cue (\"display scaling\") for the Linux platform to resolution `R-22` (\"Restore the configuration file from the template\"). The answer has been written to `answer.json`."
+  ]
+}

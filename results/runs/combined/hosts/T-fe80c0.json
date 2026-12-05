@@ -1,0 +1,25 @@
+{
+  "dataset": "hosts",
+  "tid": "T-fe80c0",
+  "seq": 28,
+  "pass": "combined",
+  "model_requests": 0,
+  "input_tokens": 0,
+  "output_tokens": 0,
+  "tool_calls": 0,
+  "reused": true,
+  "lookup_seconds": 0.005744599970057607,
+  "error": null,
+  "decision": {
+    "reuse": true,
+    "matched": "H-8788f0",
+    "similarity": 1.0,
+    "reason": "verified duplicate"
+  },
+  "seconds": 0.005744599970057607,
+  "answer": {
+    "host": "batch-02",
+    "parameter": "net.core.somaxconn"
+  },
+  "passed": true
+}

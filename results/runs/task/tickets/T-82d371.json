@@ -1,0 +1,44 @@
+{
+  "dataset": "tickets",
+  "tid": "T-82d371",
+  "seq": 65,
+  "pass": "task",
+  "model_requests": 9,
+  "input_tokens": 28544,
+  "output_tokens": 212,
+  "tool_calls": 8,
+  "reused": false,
+  "lookup_seconds": 0.007708400022238493,
+  "error": null,
+  "decision": {
+    "reuse": false,
+    "matched": "T-06c521",
+    "similarity": 0.234375,
+    "reason": "validation key differs"
+  },
+  "seconds": 11.120572700048797,
+  "answer": {
+    "resolution_id": "R-07"
+  },
+  "passed": true,
+  "content_stats": null,
+  "transcript": [
+    "CALL list_files {\"pattern\": \"*\"}",
+    "RESULT INSTRUCTIONS.md | history.jsonl | task.json",
+    "CALL read_file {\"path\": \"INSTRUCTIONS.md\"}",
+    "RESULT 1\t# Support ticket resolution | 2\t | 3\tYou are a support engineer. One ticket is in `task.json`; your job is to decide which catalogue | 4\tresolution applies and write it to `answer.json`. | 5\t | 6\t## Files in this directory | 7\t | 8\t- `INSTRUCTIONS.md`: this file. | 9\t- `history.jsonl`: one JSON object per line, e",
+    "CALL read_file {\"path\": \"task.json\"}",
+    "RESULT 1\t{ | 2\t  \"tid\": \"T-82d371\", | 3\t  \"seq\": 65, | 4\t  \"product\": \"MeshMail\", | 5\t  \"error_code\": \"E3122\", | 6\t  \"platform\": \"linux\", | 7\t  \"subject\": \"E-3122: token rejected on Linux\", | 8\t  \"body\": \"Hi, I'm using MeshMail 2.8.4 on Ubuntu 24.04. Starting the weekend, the moment I open the app a\\ndialog reads 'E-312",
+    "CALL grep {\"regex\": \"E3122\", \"pattern\": \"E3122\"}",
+    "RESULT (no matches for E3122)",
+    "CALL grep {\"regex\": \"E-3122\", \"pattern\": \"E-3122\"}",
+    "RESULT (no matches for E-3122)",
+    "CALL grep {\"regex\": \"office network\", \"pattern\": \"office network\"}",
+    "RESULT (no matches for office network)",
+    "CALL write_file {\"content\": \"{\\n  \\\"resolution_id\\\": \\\"R-07\\\"\\n}\\n\", \"path\": \"answer.json\"}",
+    "RESULT Wrote 30 chars to answer.json",
+    "CALL read_file {\"path\": \"answer.json\"}",
+    "RESULT 1\t{ | 2\t  \"resolution_id\": \"R-07\" | 3\t}",
+    "SAY I have resolved the task and written the answer (`R-07`) to `answer.json`."
+  ]
+}

@@ -1,0 +1,25 @@
+{
+  "dataset": "docs",
+  "tid": "T-7599c7",
+  "seq": 18,
+  "pass": "combined",
+  "model_requests": 0,
+  "input_tokens": 0,
+  "output_tokens": 0,
+  "tool_calls": 0,
+  "reused": true,
+  "lookup_seconds": 0.010663400054909289,
+  "error": null,
+  "decision": {
+    "reuse": true,
+    "matched": "H-edc21d",
+    "similarity": 0.2734375,
+    "reason": "verified duplicate"
+  },
+  "seconds": 0.010663400054909289,
+  "answer": {
+    "category": "release-notes",
+    "duplicate_of": "H-edc21d"
+  },
+  "passed": true
+}

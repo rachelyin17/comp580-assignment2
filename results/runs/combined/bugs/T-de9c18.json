@@ -1,0 +1,25 @@
+{
+  "dataset": "bugs",
+  "tid": "T-de9c18",
+  "seq": 34,
+  "pass": "combined",
+  "model_requests": 0,
+  "input_tokens": 0,
+  "output_tokens": 0,
+  "tool_calls": 0,
+  "reused": true,
+  "lookup_seconds": 0.013797399937175214,
+  "error": null,
+  "decision": {
+    "reuse": true,
+    "matched": "H-7d7c52",
+    "similarity": 1.0,
+    "reason": "verified duplicate"
+  },
+  "seconds": 0.013797399937175214,
+  "answer": {
+    "component": "auth",
+    "root_cause": "RC-03"
+  },
+  "passed": true
+}

@@ -1,0 +1,44 @@
+{
+  "dataset": "tickets",
+  "tid": "T-b28262",
+  "seq": 30,
+  "pass": "content",
+  "model_requests": 8,
+  "input_tokens": 25638,
+  "output_tokens": 212,
+  "tool_calls": 7,
+  "reused": false,
+  "lookup_seconds": 0.0,
+  "error": null,
+  "seconds": 5.052003700053319,
+  "answer": {
+    "resolution_id": "R-07"
+  },
+  "passed": true,
+  "content_stats": {
+    "outputs": 6,
+    "exact": 0,
+    "diffed": 0,
+    "passthrough": 6,
+    "chars_in": 8535,
+    "chars_out": 8535,
+    "overhead_seconds": 0.09689019992947578
+  },
+  "transcript": [
+    "CALL list_files {\"pattern\": \"*\"}",
+    "RESULT INSTRUCTIONS.md | history.jsonl | task.json",
+    "CALL read_file {\"path\": \"INSTRUCTIONS.md\"}",
+    "RESULT 1\t# Support ticket resolution | 2\t | 3\tYou are a support engineer. One ticket is in `task.json`; your job is to decide which catalogue | 4\tresolution applies and write it to `answer.json`. | 5\t | 6\t## Files in this directory | 7\t | 8\t- `INSTRUCTIONS.md`: this file. | 9\t- `history.jsonl`: one JSON object per line, e",
+    "CALL read_file {\"path\": \"task.json\"}",
+    "RESULT 1\t{ | 2\t  \"tid\": \"T-b28262\", | 3\t  \"seq\": 30, | 4\t  \"product\": \"courieros\", | 5\t  \"error_code\": \"e-5292\", | 6\t  \"platform\": \"windows\", | 7\t  \"subject\": \"E-5292: upload stalls on Windows\", | 8\t  \"body\": \"Hello support team. We run CourierOS 3.5.3 on Windows 11 24H2. Since this\\nmorning, every time I upload a file,",
+    "CALL grep {\"regex\": \"e-5292\", \"pattern\": \"history.jsonl\"}",
+    "RESULT history.jsonl:139: {\"hid\": \"H-7b7ec1\", \"product\": \"courieros\", \"error_code\": \"e-5292\", \"platform\": \"macos\", \"resolution_id\": \"R-03\", \"subject\": \"E-5292: upload stalls on macOS\", \"body\": \"Hi, I'm using CourierOS 3.5.6 on",
+    "CALL grep {\"pattern\": \"history.jsonl\", \"regex\": \"VPN\"}",
+    "RESULT history.jsonl:49: {\"hid\": \"H-21c604\", \"product\": \"tallyboard\", \"error_code\": \"e-6303\", \"platform\": \"android\", \"resolution_id\": \"R-07\", \"subject\": \"E-6303: upload stalls on Android\", \"body\": \"Hi, I'm using Tallyboard 1. | history.jsonl:122: {\"hid\": \"H-c2c179\", \"product\": \"ledgerline\", \"error_code\": \"e-",
+    "CALL write_file {\"path\": \"answer.json\", \"content\": \"{\\\"resolution_id\\\": \\\"R-07\\\"}\\n\"}",
+    "RESULT Wrote 26 chars to answer.json",
+    "CALL read_file {\"path\": \"answer.json\"}",
+    "RESULT 1\t{\"resolution_id\": \"R-07\"}",
+    "SAY Resolved task T-b28262 by matching error code `E-5292` (\"upload stalled at 0 bytes/s\") and story cue \"VPN\", giving resolution `R-07`. Wrote answer to `answer.json`."
+  ]
+}

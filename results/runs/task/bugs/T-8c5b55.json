@@ -1,0 +1,25 @@
+{
+  "dataset": "bugs",
+  "tid": "T-8c5b55",
+  "seq": 54,
+  "pass": "task",
+  "model_requests": 0,
+  "input_tokens": 0,
+  "output_tokens": 0,
+  "tool_calls": 0,
+  "reused": true,
+  "lookup_seconds": 0.013197900028899312,
+  "error": null,
+  "decision": {
+    "reuse": true,
+    "matched": "T-e1faf0",
+    "similarity": 0.9140625,
+    "reason": "verified duplicate"
+  },
+  "seconds": 0.013197900028899312,
+  "answer": {
+    "component": "scheduler",
+    "root_cause": "RC-16"
+  },
+  "passed": true
+}

@@ -17,6 +17,7 @@ revisions.
 | `experiments/evaluate.py` | Builds the tables and plots from the saved runs |
 | `results/runs/` | One JSON record per task and configuration from the runs in the report |
 | `results/*.png`, `results/summary.csv` | The plots and the results table |
+| `results/log_full_<configuration>.txt` | One line per task (pass/fail, reuse, requests, tool calls, tokens, time) for each configuration |
 
 Spartacus, the datasets and the verifiers are not modified.
 
@@ -52,15 +53,16 @@ Spartacus, the datasets and the verifiers are not modified.
 
 ## Reproducing the experiments
 
-Run from the repository root. Each command runs the first 10 incoming tasks of each of the 8
-datasets (80 tasks):
+Run from the repository root. Each command runs every incoming task of the 8 datasets
+(420 tasks: 70 tickets, 60 bugs, 60 docs, 70 citations, 40 each for hosts, configs, code and
+revisions):
 
 ```sh
 cd experiments
-python run_agent.py --pass baseline --limit 10 --workers 4   # Spartacus without MinHash
-python run_agent.py --pass task     --limit 10 --workers 8   # task-level reuse only
-python run_agent.py --pass content  --limit 10 --workers 4   # content-level reuse only
-python run_agent.py --pass combined --limit 10 --workers 8   # both
+python run_agent.py --pass baseline --limit 0 --workers 4   # Spartacus without MinHash
+python run_agent.py --pass task     --limit 0 --workers 8   # task-level reuse only
+python run_agent.py --pass content  --limit 0 --workers 4   # content-level reuse only
+python run_agent.py --pass combined --limit 0 --workers 8   # both
 cd ..
 python experiments/evaluate.py
 ```
@@ -80,10 +82,12 @@ Notes:
   again. The records from the report are included, so `python experiments/evaluate.py` alone
   reproduces the report's tables and plots without any API calls. To rerun everything from
   scratch, delete `results/runs/` first.
-- `--limit 0` runs every incoming task, and `--datasets tickets hosts ...` limits the datasets.
+- `--limit N` runs only the first N incoming tasks of each dataset, and `--datasets tickets hosts ...`
+  limits the datasets. If you change `--limit`, set `TASKS_PER_DATASET` in `evaluate.py` to the same
+  number (`None` = every task).
 - In `task` and `combined`, `--workers` is the number of datasets run in parallel. Within a dataset,
   tasks run in order so that a task can reuse the verified answer of an earlier one.
-- The threshold plot replays the 80 tasks through `policy.py` at thresholds 0 to 1, using the
+- The threshold plot replays the 420 tasks through `policy.py` at thresholds 0 to 1, using the
   baseline runs for tasks that are not reused. It needs no extra agent runs.
 - `run_agent.py` gives Spartacus a `bash` tool that runs through the system's `bash`, with the same
   name, schema and output cap as Spartacus' own. On Windows, Spartacus' `bash` runs through

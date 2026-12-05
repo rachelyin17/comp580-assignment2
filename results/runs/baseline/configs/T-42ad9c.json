@@ -1,0 +1,37 @@
+{
+  "dataset": "configs",
+  "tid": "T-42ad9c",
+  "seq": 38,
+  "pass": "baseline",
+  "model_requests": 8,
+  "input_tokens": 18296,
+  "output_tokens": 202,
+  "tool_calls": 7,
+  "reused": false,
+  "lookup_seconds": 0.0,
+  "error": null,
+  "seconds": 4.919408899964765,
+  "answer": {
+    "environment": "prod-us-west",
+    "value": 6
+  },
+  "passed": true,
+  "content_stats": null,
+  "transcript": [
+    "CALL list_files {\"pattern\": \"*\"}",
+    "RESULT INSTRUCTIONS.md | history.jsonl | task.json | config\\POLICY.md | config\\canary.yaml | config\\dev.yaml | config\\dr.yaml | config\\prod-apac.yaml | config\\prod-eu.yaml | config\\prod-us-east.yaml | config\\prod-us-west.yaml | config\\staging.yaml | config\\test.yaml",
+    "CALL read_file {\"path\": \"INSTRUCTIONS.md\"}",
+    "RESULT 1\t# Configuration drift audit | 2\t | 3\tYou are a platform engineer. One request about a service's configuration is in `task.json`; answer it | 4\tfrom the files in `config/` and write the answer to `answer.json`. | 5\t | 6\t## Files in this directory | 7\t | 8\t- `INSTRUCTIONS.md`: this file. | 9\t- `task.json`: the requ",
+    "CALL read_file {\"path\": \"task.json\"}",
+    "RESULT 1\t{ | 2\t  \"tid\": \"T-42ad9c\", | 3\t  \"seq\": 38, | 4\t  \"scenario\": \"cfg-1836\", | 5\t  \"kind\": \"replicas_of\", | 6\t  \"target\": \"prod-us-west\", | 7\t  \"subject\": \"CFG-1836: how many replicas does prod-us-west run\", | 8\t  \"body\": \"Just the value of srevice.replicas for that environment.\\n\\nThnks, Nora Lindqvist\\n\\nHello -",
+    "CALL grep {\"regex\": \"cfg-1836\", \"pattern\": \"scenario\"}",
+    "RESULT (no matches for cfg-1836)",
+    "CALL read_file {\"path\": \"config/prod-us-west.yaml\"}",
+    "RESULT 1\t# shipping-api -- prod-us-west environment. Generated from the shared template; see POLICY.md before editing. | 2\t# Keys marked (uniform) must hold the same value in every environment. | 3\t | 4\tservice: | 5\t  name: shipping-api | 6\t  replicas: 6   # may vary per environment | 7\t  port: 9000   # listening port",
+    "CALL write_file {\"content\": \"{\\n  \\\"environment\\\": \\\"prod-us-west\\\",\\n  \\\"value\\\": 6\\n}\\n\", \"path\": \"answer.json\"}",
+    "RESULT Wrote 50 chars to answer.json",
+    "CALL read_file {\"path\": \"answer.json\"}",
+    "RESULT 1\t{ | 2\t  \"environment\": \"prod-us-west\", | 3\t  \"value\": 6 | 4\t}",
+    "SAY I have resolved the task by reading `config/prod-us-west.yaml`, finding the service replicas value (`6`), and writing the answer to `answer.json`."
+  ]
+}

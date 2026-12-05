@@ -1,0 +1,40 @@
+{
+  "dataset": "tickets",
+  "tid": "T-17ccf4",
+  "seq": 11,
+  "pass": "baseline",
+  "model_requests": 10,
+  "input_tokens": 36849,
+  "output_tokens": 269,
+  "tool_calls": 9,
+  "reused": false,
+  "lookup_seconds": 0.0,
+  "error": null,
+  "seconds": 7.562727499986067,
+  "answer": {
+    "resolution_id": "R-20"
+  },
+  "passed": true,
+  "content_stats": null,
+  "transcript": [
+    "CALL list_files {\"pattern\": \"*\"}",
+    "RESULT INSTRUCTIONS.md | history.jsonl | task.json",
+    "CALL read_file {\"path\": \"INSTRUCTIONS.md\"}",
+    "RESULT 1\t# Support ticket resolution | 2\t | 3\tYou are a support engineer. One ticket is in `task.json`; your job is to decide which catalogue | 4\tresolution applies and write it to `answer.json`. | 5\t | 6\t## Files in this directory | 7\t | 8\t- `INSTRUCTIONS.md`: this file. | 9\t- `history.jsonl`: one JSON object per line, e",
+    "CALL read_file {\"path\": \"task.json\"}",
+    "RESULT 1\t{ | 2\t  \"tid\": \"T-17ccf4\", | 3\t  \"seq\": 11, | 4\t  \"product\": \"CourierOS\", | 5\t  \"error_code\": \"E5181\", | 6\t  \"platform\": \"windows\", | 7\t  \"subject\": \"E-5181: cannot write data directory on Windows\", | 8\t  \"body\": \"Hi, I'm using CourierOS 3.5.0 on Windows 11 23H2. Since\\nyesterday, every time I open the app, I g",
+    "CALL grep {\"regex\": \"E5181|E-5181\", \"pattern\": \"history.jsonl\"}",
+    "RESULT history.jsonl:46: {\"hid\": \"H-63f6c4\", \"product\": \"courieros\", \"error_code\": \"e-5181\", \"platform\": \"windows\", \"resolution_id\": \"R-20\", \"subject\": \"E-5181: cannot write data directory on Windows\", \"body\": \"Hi, I'm using  | history.jsonl:72: {\"hid\": \"H-e6e9dc\", \"product\": \"CourierOS\", \"error_code\": \"E-51",
+    "CALL grep {\"pattern\": \"history.jsonl\", \"regex\": \"network share\"}",
+    "RESULT history.jsonl:43: {\"hid\": \"H-449df6\", \"product\": \"Tallyboard\", \"error_code\": \"E-6192\", \"platform\": \"linux\", \"resolution_id\": \"R-20\", \"subject\": \"E-6192: cannot write data directory on Linux\", \"body\": \"Hello support tea | history.jsonl:46: {\"hid\": \"H-63f6c4\", \"product\": \"courieros\", \"error_code\": \"e-51",
+    "CALL grep {\"pattern\": \"history.jsonl\", \"regex\": \"H-63f6c4\"}",
+    "RESULT history.jsonl:46: {\"hid\": \"H-63f6c4\", \"product\": \"courieros\", \"error_code\": \"e-5181\", \"platform\": \"windows\", \"resolution_id\": \"R-20\", \"subject\": \"E-5181: cannot write data directory on Windows\", \"body\": \"Hi, I'm using ",
+    "CALL bash {\"command\": \"python -c \\\"import json; [print(json.loads(l)) for l in open('history.jsonl') if 'H-63f6c4' in l]\\\"\"}",
+    "RESULT {'hid': 'H-63f6c4', 'product': 'courieros', 'error_code': 'e-5181', 'platform': 'windows', 'resolution_id': 'R-20', 'subject': 'E-5181: cannot write data directory on Windows', 'body': 'Hi, I\\'m using CourierOS 3.5.0 on Windows 11 23H2. Since yesterday, every time I open the app, I get \"E-5181: cann",
+    "CALL write_file {\"content\": \"{\\n  \\\"resolution_id\\\": \\\"R-20\\\"\\n}\\n\", \"path\": \"answer.json\"}",
+    "RESULT Wrote 30 chars to answer.json",
+    "CALL read_file {\"path\": \"answer.json\"}",
+    "RESULT 1\t{ | 2\t  \"resolution_id\": \"R-20\" | 3\t}",
+    "SAY Resolved task T-17ccf4 with resolution `R-20`."
+  ]
+}

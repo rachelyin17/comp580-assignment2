@@ -1,0 +1,41 @@
+{
+  "dataset": "code",
+  "tid": "T-82ed4d",
+  "seq": 15,
+  "pass": "baseline",
+  "model_requests": 10,
+  "input_tokens": 87072,
+  "output_tokens": 214,
+  "tool_calls": 9,
+  "reused": false,
+  "lookup_seconds": 0.0,
+  "error": null,
+  "seconds": 22.52117319998797,
+  "answer": {
+    "file": "adapters/stripe.py",
+    "value": 5
+  },
+  "passed": true,
+  "content_stats": null,
+  "transcript": [
+    "CALL list_files {\"pattern\": \"*\"}",
+    "RESULT INSTRUCTIONS.md | history.jsonl | task.json | adapters\\__init__.py | adapters\\adyen.py | adapters\\braintree.py | adapters\\checkout.py | adapters\\mollie.py | adapters\\paypal.py | adapters\\stripe.py | core\\__init__.py | core\\errors.py | core\\http.py | docs\\CONVENTIONS.md",
+    "CALL read_file {\"path\": \"INSTRUCTIONS.md\"}",
+    "RESULT 1\t# Convention audit of copy-pasted payment adapters | 2\t | 3\tYou are reviewing a payments SDK. One request about its adapters is in `task.json`; answer it from the | 4\tsource files in `adapters/`, `core/` and `docs/` and write the answer to `answer.json`. | 5\t | 6\t## Files in this directory | 7\t | 8\t- `INSTRUCTI",
+    "CALL read_file {\"path\": \"task.json\"}",
+    "RESULT 1\t{ | 2\t  \"tid\": \"T-82ed4d\", | 3\t  \"seq\": 15, | 4\t  \"scenario\": \"SDK1266\", | 5\t  \"kind\": \"timeout_drift\", | 6\t  \"target\": null, | 7\t  \"subject\": \"SDK-1266: which adapter uses a different timeout\", | 8\t  \"body\": \"Hi, Grace Okafor from the compliance team here. Find the adapter whose TIMEOUT_S constant differs from",
+    "CALL read_file {\"path\": \"history.jsonl\"}",
+    "RESULT 1\t{\"hid\": \"H-7aa00a\", \"scenario\": \"SDK-1798\", \"kind\": \"missing_idempotency\", \"target\": null, \"subject\": \"SDK-1798: which adapter forgets the idempotency key\", \"body\": \"Hi, Jonas Berg from the QA team here. Which tillbox adapter has a charge or refund method that omits\\nthe idempotency key required b",
+    "CALL list_files {\"pattern\": \"adapters/*.py\"}",
+    "RESULT adapters\\__init__.py | adapters\\adyen.py | adapters\\braintree.py | adapters\\checkout.py | adapters\\mollie.py | adapters\\paypal.py | adapters\\stripe.py",
+    "CALL grep {\"pattern\": \"adapters/*.py\", \"regex\": \"TIMEOUT_S\"}",
+    "RESULT adapters\\adyen.py:18: TIMEOUT_S = 10 | adapters\\adyen.py:52: timeout=TIMEOUT_S) | adapters\\braintree.py:18: TIMEOUT_S = 10 | adapters\\braintree.py:52: timeout=TIMEOUT_S) | adapters\\checkout.py:18: TIMEOUT_S = 10 | adapters\\checkout.py:52: timeout=TIMEOUT_S) | adapters\\mollie.py:18: TIMEOUT_S = 10 | adapters\\molli",
+    "CALL read_file {\"path\": \"adapters\\\\stripe.py\"}",
+    "RESULT 1\t\"\"\"Stripe payment adapter for the paylane SDK. | 2\t | 3\tCopied from the shared adapter template; the retry, timeout and signing behaviour must stay | 4\tidentical across providers (docs/CONVENTIONS.md). Only names, URLs, headers and the | 5\tprovider's own decline codes are meant to differ. | 6\t\"\"\" | 7\t | 8\timpor",
+    "CALL write_file {\"path\": \"answer.json\", \"content\": \"{\\n  \\\"file\\\": \\\"adapters/stripe.py\\\",\\n  \\\"value\\\": 5\\n}\\n\"}",
+    "RESULT Wrote 49 chars to answer.json",
+    "CALL read_file {\"path\": \"answer.json\"}",
+    "RESULT 1\t{ | 2\t  \"file\": \"adapters/stripe.py\", | 3\t  \"value\": 5 | 4\t}",
+    "SAY I have successfully resolved the task and written the answer to `answer.json`."
+  ]
+}

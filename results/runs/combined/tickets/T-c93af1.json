@@ -1,0 +1,62 @@
+{
+  "dataset": "tickets",
+  "tid": "T-c93af1",
+  "seq": 34,
+  "pass": "combined",
+  "model_requests": 14,
+  "input_tokens": 63222,
+  "output_tokens": 380,
+  "tool_calls": 13,
+  "reused": false,
+  "lookup_seconds": 0.010165399988181889,
+  "error": null,
+  "decision": {
+    "reuse": false,
+    "matched": "T-bbf2cf",
+    "similarity": 0.265625,
+    "reason": "validation key differs"
+  },
+  "seconds": 52.7818407000741,
+  "answer": {
+    "resolution_id": "R-03"
+  },
+  "passed": true,
+  "content_stats": {
+    "outputs": 12,
+    "exact": 2,
+    "diffed": 0,
+    "passthrough": 10,
+    "chars_in": 14122,
+    "chars_out": 12972,
+    "overhead_seconds": 0.11643859988544136
+  },
+  "transcript": [
+    "CALL list_files {\"pattern\": \"*\"}",
+    "RESULT INSTRUCTIONS.md | history.jsonl | task.json",
+    "CALL read_file {\"path\": \"INSTRUCTIONS.md\"}",
+    "RESULT 1\t# Support ticket resolution | 2\t | 3\tYou are a support engineer. One ticket is in `task.json`; your job is to decide which catalogue | 4\tresolution applies and write it to `answer.json`. | 5\t | 6\t## Files in this directory | 7\t | 8\t- `INSTRUCTIONS.md`: this file. | 9\t- `history.jsonl`: one JSON object per line, e",
+    "CALL read_file {\"path\": \"task.json\"}",
+    "RESULT 1\t{ | 2\t  \"tid\": \"T-c93af1\", | 3\t  \"seq\": 34, | 4\t  \"product\": \"LedgerLine\", | 5\t  \"error_code\": \"E-2259\", | 6\t  \"platform\": \"windows\", | 7\t  \"subject\": \"E-2259: upload stalls on Windows\", | 8\t  \"body\": \"Hi, I'm using LedgerLine 9.1.2 on Windows 11 24H2. Whenever I start a sync since\\nlast week, the app shows \\\"E",
+    "CALL grep {\"regex\": \"E-2259\", \"pattern\": \"history.jsonl\"}",
+    "RESULT history.jsonl:56: {\"hid\": \"H-dad023\", \"product\": \"ledgerline\", \"error_code\": \"e-2259\", \"platform\": \"windows\", \"resolution_id\": \"R-08\", \"subject\": \"E-2259: upload stalls on Windows\", \"body\": \"Hello support team. We run  | history.jsonl:76: {\"hid\": \"H-955707\", \"product\": \"ledgerline\", \"error_code\": \"e-2",
+    "CALL grep {\"pattern\": \"history.jsonl\", \"regex\": \"update\"}",
+    "RESULT history.jsonl:23: {\"hid\": \"H-f5a4d0\", \"product\": \"MeshMail\", \"error_code\": \"E3344\", \"platform\": \"windows\", \"resolution_id\": \"R-05\", \"subject\": \"E-3344: crash on launch on Windows\", \"body\": \"Good morning. My setup is Me | history.jsonl:50: {\"hid\": \"H-ecd363\", \"product\": \"SyncVault\", \"error_code\": \"E132",
+    "CALL grep {\"regex\": \"E-2259|E-2559|2259\", \"pattern\": \"history.jsonl\"}",
+    "RESULT [reuse] Identical to grep(regex='E-2259', pattern='history.jsonl'), shown earlier.",
+    "CALL grep {\"pattern\": \"history.jsonl\", \"regex\": \"ledgerline.*windows.*e-2259\"}",
+    "RESULT (no matches for ledgerline.*windows.*e-2259)",
+    "CALL grep {\"pattern\": \"history.jsonl\", \"regex\": \"windows.*e-2259\"}",
+    "RESULT (no matches for windows.*e-2259)",
+    "CALL grep {\"regex\": \"e-2259\", \"pattern\": \"history.jsonl\"}",
+    "RESULT [reuse] Identical to grep(regex='E-2259', pattern='history.jsonl'), shown earlier.",
+    "CALL grep {\"regex\": \"dad023\", \"pattern\": \"history.jsonl\"}",
+    "RESULT history.jsonl:56: {\"hid\": \"H-dad023\", \"product\": \"ledgerline\", \"error_code\": \"e-2259\", \"platform\": \"windows\", \"resolution_id\": \"R-08\", \"subject\": \"E-2259: upload stalls on Windows\", \"body\": \"Hello support team. We run ",
+    "CALL bash {\"command\": \"python -c \\\"import json; [print(json.loads(line)) for line in open('history.jsonl') if 'e-2259' in line]\\\"\"}",
+    "RESULT {'hid': 'H-dad023', 'product': 'ledgerline', 'error_code': 'e-2259', 'platform': 'windows', 'resolution_id': 'R-08', 'subject': 'E-2259: upload stalls on Windows', 'body': \"Hello support team. We run LedgerLine 9.1.8 on Windows 11 23H2. Whenever I start a sync since the\\nweekend, the app shows 'E-22",
+    "CALL write_file {\"content\": \"{\\\"resolution_id\\\": \\\"R-03\\\"}\", \"path\": \"answer.json\"}",
+    "RESULT Wrote 25 chars to answer.json",
+    "CALL read_file {\"path\": \"answer.json\"}",
+    "RESULT 1\t{\"resolution_id\": \"R-03\"}",
+    "SAY Resolved task T-c93af1 with resolution R-03."
+  ]
+}

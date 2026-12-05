@@ -1,0 +1,51 @@
+{
+  "dataset": "code",
+  "tid": "T-20b8da",
+  "seq": 19,
+  "pass": "combined",
+  "model_requests": 8,
+  "input_tokens": 60661,
+  "output_tokens": 182,
+  "tool_calls": 7,
+  "reused": false,
+  "lookup_seconds": 0.004284000024199486,
+  "error": null,
+  "decision": {
+    "reuse": false,
+    "matched": "H-a71f61",
+    "similarity": 0.2734375,
+    "reason": "validation key differs"
+  },
+  "seconds": 5.463249900029041,
+  "answer": {
+    "file": "adapters/stripe.py",
+    "value": "https://api.stripe.com/v1"
+  },
+  "passed": true,
+  "content_stats": {
+    "outputs": 6,
+    "exact": 0,
+    "diffed": 0,
+    "passthrough": 6,
+    "chars_in": 40013,
+    "chars_out": 40013,
+    "overhead_seconds": 0.23762609995901585
+  },
+  "transcript": [
+    "CALL list_files {\"pattern\": \"*\"}",
+    "RESULT INSTRUCTIONS.md | history.jsonl | task.json | adapters\\__init__.py | adapters\\adyen.py | adapters\\checkout.py | adapters\\klarna.py | adapters\\mollie.py | adapters\\paypal.py | adapters\\stripe.py | core\\__init__.py | core\\errors.py | core\\http.py | docs\\CONVENTIONS.md",
+    "CALL read_file {\"path\": \"INSTRUCTIONS.md\"}",
+    "RESULT 1\t# Convention audit of copy-pasted payment adapters | 2\t | 3\tYou are reviewing a payments SDK. One request about its adapters is in `task.json`; answer it from the | 4\tsource files in `adapters/`, `core/` and `docs/` and write the answer to `answer.json`. | 5\t | 6\t## Files in this directory | 7\t | 8\t- `INSTRUCTI",
+    "CALL read_file {\"path\": \"task.json\"}",
+    "RESULT 1\t{ | 2\t  \"tid\": \"T-20b8da\", | 3\t  \"seq\": 19, | 4\t  \"scenario\": \"SDK-1418\", | 5\t  \"kind\": \"base_url_of\", | 6\t  \"target\": \"stripe\", | 7\t  \"subject\": \"SDK-1418: what base URL does the stripe adapter call\", | 8\t  \"body\": \"Hannah Cole (SRE) writing with a quick request. Please read\\nadapters/stripe.py and report its ",
+    "CALL read_file {\"path\": \"history.jsonl\"}",
+    "RESULT 1\t{\"hid\": \"H-7aa00a\", \"scenario\": \"SDK-1798\", \"kind\": \"missing_idempotency\", \"target\": null, \"subject\": \"SDK-1798: which adapter forgets the idempotency key\", \"body\": \"Hi, Jonas Berg from the QA team here. Which tillbox adapter has a charge or refund method that omits\\nthe idempotency key required b",
+    "CALL read_file {\"path\": \"adapters/stripe.py\"}",
+    "RESULT 1\t\"\"\"Stripe payment adapter for the tollgate SDK. | 2\t | 3\tCopied from the shared adapter template; the retry, timeout and signing behaviour must stay | 4\tidentical across providers (docs/CONVENTIONS.md). Only names, URLs, headers and the | 5\tprovider's own decline codes are meant to differ. | 6\t\"\"\" | 7\t | 8\timpo",
+    "CALL write_file {\"content\": \"{\\n  \\\"file\\\": \\\"adapters/stripe.py\\\",\\n  \\\"value\\\": \\\"https://api.stripe.com/v1\\\"\\n}\\n\", \"path\": \"answer.json\"}",
+    "RESULT Wrote 75 chars to answer.json",
+    "CALL read_file {\"path\": \"answer.json\"}",
+    "RESULT 1\t{ | 2\t  \"file\": \"adapters/stripe.py\", | 3\t  \"value\": \"https://api.stripe.com/v1\" | 4\t}",
+    "SAY I have successfully solved the task and written the answer to `answer.json`."
+  ]
+}

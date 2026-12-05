@@ -1,0 +1,25 @@
+{
+  "dataset": "docs",
+  "tid": "T-fc0f1b",
+  "seq": 12,
+  "pass": "combined",
+  "model_requests": 0,
+  "input_tokens": 0,
+  "output_tokens": 0,
+  "tool_calls": 0,
+  "reused": true,
+  "lookup_seconds": 0.00617379997856915,
+  "error": null,
+  "decision": {
+    "reuse": true,
+    "matched": "H-3224ba",
+    "similarity": 0.6875,
+    "reason": "verified duplicate"
+  },
+  "seconds": 0.00617379997856915,
+  "answer": {
+    "category": "change-approved",
+    "duplicate_of": "H-3224ba"
+  },
+  "passed": true
+}

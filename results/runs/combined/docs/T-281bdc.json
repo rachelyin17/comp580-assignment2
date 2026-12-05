@@ -1,0 +1,25 @@
+{
+  "dataset": "docs",
+  "tid": "T-281bdc",
+  "seq": 44,
+  "pass": "combined",
+  "model_requests": 0,
+  "input_tokens": 0,
+  "output_tokens": 0,
+  "tool_calls": 0,
+  "reused": true,
+  "lookup_seconds": 0.013581100036390126,
+  "error": null,
+  "decision": {
+    "reuse": true,
+    "matched": "H-a3f12b",
+    "similarity": 0.828125,
+    "reason": "verified duplicate"
+  },
+  "seconds": 0.013581100036390126,
+  "answer": {
+    "category": "incident-resolved",
+    "duplicate_of": "H-a3f12b"
+  },
+  "passed": true
+}

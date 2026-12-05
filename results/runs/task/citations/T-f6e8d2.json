@@ -1,0 +1,29 @@
+{
+  "dataset": "citations",
+  "tid": "T-f6e8d2",
+  "seq": 21,
+  "pass": "task",
+  "model_requests": 0,
+  "input_tokens": 0,
+  "output_tokens": 0,
+  "tool_calls": 0,
+  "reused": true,
+  "lookup_seconds": 0.0021603000350296497,
+  "error": null,
+  "decision": {
+    "reuse": true,
+    "matched": "H-c537ce",
+    "similarity": 1.0,
+    "reason": "verified duplicate"
+  },
+  "seconds": 0.0021603000350296497,
+  "answer": {
+    "doi": "10.5555/vldb.2021.1973",
+    "status": "incorrect",
+    "wrong_fields": [
+      "title",
+      "year"
+    ]
+  },
+  "passed": true
+}

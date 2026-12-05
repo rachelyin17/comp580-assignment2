@@ -1,0 +1,38 @@
+{
+  "dataset": "tickets",
+  "tid": "T-5c1bf8",
+  "seq": 64,
+  "pass": "baseline",
+  "model_requests": 9,
+  "input_tokens": 112496,
+  "output_tokens": 196,
+  "tool_calls": 8,
+  "reused": false,
+  "lookup_seconds": 0.0,
+  "error": null,
+  "seconds": 5.825050799991004,
+  "answer": {
+    "resolution_id": "R-11"
+  },
+  "passed": true,
+  "content_stats": null,
+  "transcript": [
+    "CALL list_files {\"pattern\": \"*\"}",
+    "RESULT INSTRUCTIONS.md | history.jsonl | task.json",
+    "CALL read_file {\"path\": \"INSTRUCTIONS.md\"}",
+    "RESULT 1\t# Support ticket resolution | 2\t | 3\tYou are a support engineer. One ticket is in `task.json`; your job is to decide which catalogue | 4\tresolution applies and write it to `answer.json`. | 5\t | 6\t## Files in this directory | 7\t | 8\t- `INSTRUCTIONS.md`: this file. | 9\t- `history.jsonl`: one JSON object per line, e",
+    "CALL read_file {\"path\": \"task.json\"}",
+    "RESULT 1\t{ | 2\t  \"tid\": \"T-5c1bf8\", | 3\t  \"seq\": 64, | 4\t  \"product\": \"MeshMail\", | 5\t  \"error_code\": \"E3159\", | 6\t  \"platform\": \"windows\", | 7\t  \"subject\": \"E-3159: cannot write data directory on Windows\", | 8\t  \"body\": \"Good morning. My setup is MeshMail 2.8.0, Windows 11 23H2. Starting Tuesday, the moment I save my w",
+    "CALL grep {\"pattern\": \"E-3159|E3159\", \"regex\": \"E-3159|E3159\"}",
+    "RESULT (no matches for E-3159|E3159)",
+    "CALL grep {\"pattern\": \"windows\", \"regex\": \"windows\"}",
+    "RESULT (no matches for windows)",
+    "CALL read_file {\"path\": \"history.jsonl\"}",
+    "RESULT 1\t{\"hid\": \"H-a3db45\", \"product\": \"SyncVault\", \"error_code\": \"E-1211\", \"platform\": \"windows\", \"resolution_id\": \"R-01\", \"subject\": \"E-1211: database locked on Windows\", \"body\": \"Hi, I'm using SyncVault 4.2.7 on Windows 11 23H2. Whenever I open the app since\\nthe weekend, the app shows 'E-1211: local d",
+    "CALL write_file {\"path\": \"answer.json\", \"content\": \"{\\\"resolution_id\\\": \\\"R-11\\\"}\"}",
+    "RESULT Wrote 25 chars to answer.json",
+    "CALL read_file {\"path\": \"answer.json\"}",
+    "RESULT 1\t{\"resolution_id\": \"R-11\"}",
+    "SAY Solved task. Answer written to answer.json."
+  ]
+}

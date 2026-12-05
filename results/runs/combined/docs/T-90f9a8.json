@@ -1,0 +1,25 @@
+{
+  "dataset": "docs",
+  "tid": "T-90f9a8",
+  "seq": 23,
+  "pass": "combined",
+  "model_requests": 0,
+  "input_tokens": 0,
+  "output_tokens": 0,
+  "tool_calls": 0,
+  "reused": true,
+  "lookup_seconds": 0.011860399972647429,
+  "error": null,
+  "decision": {
+    "reuse": true,
+    "matched": "H-89e51b",
+    "similarity": 0.3671875,
+    "reason": "verified duplicate"
+  },
+  "seconds": 0.011860399972647429,
+  "answer": {
+    "category": "incident-open",
+    "duplicate_of": "H-89e51b"
+  },
+  "passed": true
+}

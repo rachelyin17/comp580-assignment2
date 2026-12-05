@@ -1,0 +1,25 @@
+{
+  "dataset": "configs",
+  "tid": "T-d5fd9a",
+  "seq": 20,
+  "pass": "task",
+  "model_requests": 0,
+  "input_tokens": 0,
+  "output_tokens": 0,
+  "tool_calls": 0,
+  "reused": true,
+  "lookup_seconds": 0.004096499993465841,
+  "error": null,
+  "decision": {
+    "reuse": true,
+    "matched": "H-a4881a",
+    "similarity": 0.390625,
+    "reason": "verified duplicate"
+  },
+  "seconds": 0.004096499993465841,
+  "answer": {
+    "environment": "prod-us-west",
+    "value": 6
+  },
+  "passed": true
+}

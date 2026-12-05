@@ -1,0 +1,59 @@
+{
+  "dataset": "bugs",
+  "tid": "T-5307e5",
+  "seq": 49,
+  "pass": "combined",
+  "model_requests": 12,
+  "input_tokens": 279973,
+  "output_tokens": 300,
+  "tool_calls": 11,
+  "reused": false,
+  "lookup_seconds": 0.01066470006480813,
+  "error": null,
+  "decision": {
+    "reuse": false,
+    "matched": "T-ac643b",
+    "similarity": 0.7734375,
+    "reason": "validation key differs"
+  },
+  "seconds": 8.531584400101565,
+  "answer": {
+    "component": "storage",
+    "root_cause": "RC-05"
+  },
+  "passed": false,
+  "content_stats": {
+    "outputs": 10,
+    "exact": 0,
+    "diffed": 0,
+    "passthrough": 10,
+    "chars_in": 131031,
+    "chars_out": 131031,
+    "overhead_seconds": 0.5550903001567349
+  },
+  "transcript": [
+    "CALL list_files {\"pattern\": \"*\"}",
+    "RESULT INSTRUCTIONS.md | history.jsonl | task.json",
+    "CALL read_file {\"path\": \"INSTRUCTIONS.md\"}",
+    "RESULT 1\t# Bug triage for Lattice | 2\t | 3\tYou are the on-call triager for Lattice, a desktop application. One bug report is in `task.json`; | 4\tyour job is to decide which component owns it and which root cause explains it, and to write | 5\tboth to `answer.json`. | 6\t | 7\t## Files in this directory | 8\t | 9\t- `INSTRUCTIO",
+    "CALL read_file {\"path\": \"task.json\"}",
+    "RESULT 1\t{ | 2\t  \"tid\": \"T-5307e5\", | 3\t  \"seq\": 49, | 4\t  \"exception\": \"ValueError\", | 5\t  \"top_frame\": \"lattice.store.query.run\", | 6\t  \"version\": \"3.1.5\", | 7\t  \"title\": \"query.run raises ValueError when running a bulk import\", | 8\t  \"body\": \"Environment\\n\\nLattice version 3.1.5; operating system Fedora 41\\nWorkstati",
+    "CALL grep {\"pattern\": \"lattice\\\\.store\\\\.query\\\\.run\", \"regex\": \"lattice\\\\.store\\\\.query\\\\.run\"}",
+    "RESULT (no matches for lattice\\.store\\.query\\.run)",
+    "CALL grep {\"regex\": \"lattice\\\\.store\", \"pattern\": \"lattice\\\\.store\"}",
+    "RESULT (no matches for lattice\\.store)",
+    "CALL read_file {\"path\": \"history.jsonl\"}",
+    "RESULT 1\t{\"hid\": \"H-333799\", \"exception\": \"KeyError\", \"top_frame\": \"lattice/core/settings.py::merge\", \"version\": \"3.2.1\", \"component\": \"config\", \"root_cause\": \"RC-05\", \"title\": \"Settings.merge Raises KeyError When Opening The Preferences\", \"body\": \"## Environment\\n\\nLattice version 3.2.1; operating system ",
+    "CALL grep {\"regex\": \"H-e507b3\", \"pattern\": \"H-e507b3\"}",
+    "RESULT (no matches for H-e507b3)",
+    "CALL grep {\"pattern\": \"lattice\\\\.store\\\\.query\\\\.run\", \"regex\": \"lattice\\\\.store\\\\.query\\\\.run\"}",
+    "RESULT (no matches for lattice\\.store\\.query\\.run)",
+    "CALL grep {\"regex\": \"query\\\\.py\", \"pattern\": \"query\\\\.py\"}",
+    "RESULT (no matches for query\\.py)",
+    "CALL write_file {\"content\": \"{\\\"component\\\": \\\"storage\\\", \\\"root_cause\\\": \\\"RC-05\\\"}\\n\", \"path\": \"answer.json\"}",
+    "RESULT Wrote 48 chars to answer.json",
+    "CALL read_file {\"path\": \"answer.json\"}",
+    "RESULT 1\t{\"component\": \"storage\", \"root_cause\": \"RC-05\"}",
+    "SAY I have successfully triaged the bug in `task.json` and written the result to `answer.json`."
+  ]
+}

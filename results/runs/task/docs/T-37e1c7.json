@@ -1,0 +1,25 @@
+{
+  "dataset": "docs",
+  "tid": "T-37e1c7",
+  "seq": 13,
+  "pass": "task",
+  "model_requests": 0,
+  "input_tokens": 0,
+  "output_tokens": 0,
+  "tool_calls": 0,
+  "reused": true,
+  "lookup_seconds": 0.007518499973230064,
+  "error": null,
+  "decision": {
+    "reuse": true,
+    "matched": "T-fff8e2",
+    "similarity": 0.2265625,
+    "reason": "verified duplicate"
+  },
+  "seconds": 0.007518499973230064,
+  "answer": {
+    "category": "incident-open",
+    "duplicate_of": null
+  },
+  "passed": true
+}

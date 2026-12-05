@@ -1,0 +1,25 @@
+{
+  "dataset": "hosts",
+  "tid": "T-0e0f58",
+  "seq": 13,
+  "pass": "task",
+  "model_requests": 0,
+  "input_tokens": 0,
+  "output_tokens": 0,
+  "tool_calls": 0,
+  "reused": true,
+  "lookup_seconds": 0.0048319000052288175,
+  "error": null,
+  "decision": {
+    "reuse": true,
+    "matched": "H-28609f",
+    "similarity": 0.8515625,
+    "reason": "verified duplicate"
+  },
+  "seconds": 0.0048319000052288175,
+  "answer": {
+    "host": "api-06",
+    "parameter": "kernel.pid_max"
+  },
+  "passed": true
+}

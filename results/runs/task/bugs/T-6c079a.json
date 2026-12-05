@@ -1,0 +1,25 @@
+{
+  "dataset": "bugs",
+  "tid": "T-6c079a",
+  "seq": 41,
+  "pass": "task",
+  "model_requests": 0,
+  "input_tokens": 0,
+  "output_tokens": 0,
+  "tool_calls": 0,
+  "reused": true,
+  "lookup_seconds": 0.01184260006994009,
+  "error": null,
+  "decision": {
+    "reuse": true,
+    "matched": "H-e22c7d",
+    "similarity": 0.828125,
+    "reason": "verified duplicate"
+  },
+  "seconds": 0.01184260006994009,
+  "answer": {
+    "component": "auth",
+    "root_cause": "RC-10"
+  },
+  "passed": true
+}

@@ -1,0 +1,29 @@
+{
+  "dataset": "code",
+  "tid": "T-40e640",
+  "seq": 23,
+  "pass": "combined",
+  "model_requests": 0,
+  "input_tokens": 0,
+  "output_tokens": 0,
+  "tool_calls": 0,
+  "reused": true,
+  "lookup_seconds": 0.005340099916793406,
+  "error": null,
+  "decision": {
+    "reuse": true,
+    "matched": "H-fa7dbc",
+    "similarity": 1.0,
+    "reason": "verified duplicate"
+  },
+  "seconds": 0.005340099916793406,
+  "answer": {
+    "file": "adapters/paypal.py",
+    "codes": [
+      "INSTRUMENT_DECLINED",
+      "PAYER_CANNOT_PAY",
+      "TRANSACTION_REFUSED"
+    ]
+  },
+  "passed": true
+}

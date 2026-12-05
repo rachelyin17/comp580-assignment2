@@ -1,0 +1,51 @@
+{
+  "dataset": "code",
+  "tid": "T-a39638",
+  "seq": 29,
+  "pass": "combined",
+  "model_requests": 8,
+  "input_tokens": 60715,
+  "output_tokens": 181,
+  "tool_calls": 7,
+  "reused": false,
+  "lookup_seconds": 0.003924599965102971,
+  "error": null,
+  "decision": {
+    "reuse": false,
+    "matched": "T-20b8da",
+    "similarity": 0.421875,
+    "reason": "validation key differs"
+  },
+  "seconds": 5.114889199961908,
+  "answer": {
+    "file": "adapters/paypal.py",
+    "value": "https://api.paypal.com/v3"
+  },
+  "passed": true,
+  "content_stats": {
+    "outputs": 6,
+    "exact": 0,
+    "diffed": 0,
+    "passthrough": 6,
+    "chars_in": 39995,
+    "chars_out": 39995,
+    "overhead_seconds": 0.2581229000352323
+  },
+  "transcript": [
+    "CALL list_files {\"pattern\": \"*\"}",
+    "RESULT INSTRUCTIONS.md | history.jsonl | task.json | adapters\\__init__.py | adapters\\adyen.py | adapters\\braintree.py | adapters\\checkout.py | adapters\\klarna.py | adapters\\mollie.py | adapters\\paypal.py | adapters\\square.py | adapters\\stripe.py | core\\__init__.py | core\\errors.py | core\\http.py | docs\\CONVENTIONS.md",
+    "CALL read_file {\"path\": \"INSTRUCTIONS.md\"}",
+    "RESULT 1\t# Convention audit of copy-pasted payment adapters | 2\t | 3\tYou are reviewing a payments SDK. One request about its adapters is in `task.json`; answer it from the | 4\tsource files in `adapters/`, `core/` and `docs/` and write the answer to `answer.json`. | 5\t | 6\t## Files in this directory | 7\t | 8\t- `INSTRUCTI",
+    "CALL read_file {\"path\": \"task.json\"}",
+    "RESULT 1\t{ | 2\t  \"tid\": \"T-a39638\", | 3\t  \"seq\": 29, | 4\t  \"scenario\": \"sdk-1380\", | 5\t  \"kind\": \"base_url_of\", | 6\t  \"target\": \"paypal\", | 7\t  \"subject\": \"SDK-1380: what base URL does the paypal adapter call\", | 8\t  \"body\": \"Luca Moretti (payments) writing with a quick request. Please read adapters/paypal.py and report",
+    "CALL read_file {\"path\": \"history.jsonl\"}",
+    "RESULT 1\t{\"hid\": \"H-7aa00a\", \"scenario\": \"SDK-1798\", \"kind\": \"missing_idempotency\", \"target\": null, \"subject\": \"SDK-1798: which adapter forgets the idempotency key\", \"body\": \"Hi, Jonas Berg from the QA team here. Which tillbox adapter has a charge or refund method that omits\\nthe idempotency key required b",
+    "CALL read_file {\"path\": \"adapters/paypal.py\"}",
+    "RESULT 1\t\"\"\"PayPal payment adapter for the tollgate SDK. | 2\t | 3\tCopied from the shared adapter template; the retry, timeout and signing behaviour must stay | 4\tidentical across providers (docs/CONVENTIONS.md). Only names, URLs, headers and the | 5\tprovider's own decline codes are meant to differ. | 6\t\"\"\" | 7\t | 8\timpo",
+    "CALL write_file {\"path\": \"answer.json\", \"content\": \"{\\n  \\\"file\\\": \\\"adapters/paypal.py\\\",\\n  \\\"value\\\": \\\"https://api.paypal.com/v3\\\"\\n}\\n\"}",
+    "RESULT Wrote 75 chars to answer.json",
+    "CALL read_file {\"path\": \"answer.json\"}",
+    "RESULT 1\t{ | 2\t  \"file\": \"adapters/paypal.py\", | 3\t  \"value\": \"https://api.paypal.com/v3\" | 4\t}",
+    "SAY I have solved the task and written the answer to `answer.json`."
+  ]
+}

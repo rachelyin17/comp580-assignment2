@@ -1,0 +1,56 @@
+{
+  "dataset": "tickets",
+  "tid": "T-532a00",
+  "seq": 47,
+  "pass": "combined",
+  "model_requests": 11,
+  "input_tokens": 209009,
+  "output_tokens": 384,
+  "tool_calls": 10,
+  "reused": false,
+  "lookup_seconds": 0.00804059999063611,
+  "error": null,
+  "decision": {
+    "reuse": false,
+    "matched": "H-f75d23",
+    "similarity": 0.3203125,
+    "reason": "validation key differs"
+  },
+  "seconds": 71.06747949996497,
+  "answer": {
+    "resolution_id": "R-20"
+  },
+  "passed": true,
+  "content_stats": {
+    "outputs": 9,
+    "exact": 0,
+    "diffed": 0,
+    "passthrough": 9,
+    "chars_in": 94608,
+    "chars_out": 94608,
+    "overhead_seconds": 0.49348759988788515
+  },
+  "transcript": [
+    "CALL list_files {\"pattern\": \"*\"}",
+    "RESULT INSTRUCTIONS.md | history.jsonl | task.json",
+    "CALL read_file {\"path\": \"INSTRUCTIONS.md\"}",
+    "RESULT 1\t# Support ticket resolution | 2\t | 3\tYou are a support engineer. One ticket is in `task.json`; your job is to decide which catalogue | 4\tresolution applies and write it to `answer.json`. | 5\t | 6\t## Files in this directory | 7\t | 8\t- `INSTRUCTIONS.md`: this file. | 9\t- `history.jsonl`: one JSON object per line, e",
+    "CALL read_file {\"path\": \"task.json\"}",
+    "RESULT 1\t{ | 2\t  \"tid\": \"T-532a00\", | 3\t  \"seq\": 47, | 4\t  \"product\": \"CourierOS\", | 5\t  \"error_code\": \"E5181\", | 6\t  \"platform\": \"macos\", | 7\t  \"subject\": \"E-5181: cannot write data directory on macOS\", | 8\t  \"body\": \"Good morning. My setup is CourierOS 3.5.2, macOS 14.7.\\nWhenever I open the app since yesterday, the a",
+    "CALL grep {\"regex\": \"E-?5181\", \"pattern\": \"E-5181|E5181\"}",
+    "RESULT (no matches for E-?5181)",
+    "CALL read_file {\"path\": \"history.jsonl\"}",
+    "RESULT 1\t{\"hid\": \"H-a3db45\", \"product\": \"SyncVault\", \"error_code\": \"E-1211\", \"platform\": \"windows\", \"resolution_id\": \"R-01\", \"subject\": \"E-1211: database locked on Windows\", \"body\": \"Hi, I'm using SyncVault 4.2.7 on Windows 11 23H2. Whenever I open the app since\\nthe weekend, the app shows 'E-1211: local d",
+    "CALL bash {\"command\": \"python -c \\\"\\nimport json\\nwith open('task.json') as f:\\n    task = json.load(f)\\nprint(task)\\n\\\"\"}",
+    "RESULT {'tid': 'T-532a00', 'seq': 47, 'product': 'CourierOS', 'error_code': 'E5181', 'platform': 'macos', 'subject': 'E-5181: cannot write data directory on macOS', 'body': \"Good morning. My setup is CourierOS 3.5.2, macOS 14.7.\\nWhenever I open the app since yesterday, the app shows\\n'E-5181: cannot write",
+    "CALL bash {\"command\": \"python -c \\\"\\nwith open('INSTRUCTIONS.md') as f:\\n    text = f.read()\\nstart = text.find('cannot write to data directory')\\nprint(text[start:start+400])\\n\\\"\"}",
+    "RESULT cannot write to data directory** (E-1137, E-2148, E-3159, E-4170, E-5181, E-6192) |  | - story mentions *OS upgrade* -> `R-13` (except Android: `R-06`; macOS: `R-06`; Windows: `R-11`) | - story mentions *disk nearly full* -> `R-24` (except Android: `R-10`; Windows: `R-10`) | - story mentions *network share*",
+    "CALL bash {\"command\": \"python -c \\\"\\nimport json\\nwith open('history.jsonl') as f:\\n    for line in f:\\n        r = json.loads(line)\\n        if 'E-5181' in r['subject'] or 'E5181' in r['error_code']:\\n        ",
+    "RESULT {'hid': 'H-63f6c4', 'product': 'courieros', 'error_code': 'e-5181', 'platform': 'windows', 'resolution_id': 'R-20', 'subject': 'E-5181: cannot write data directory on Windows', 'body': 'Hi, I\\'m using CourierOS 3.5.0 on Windows 11 23H2. Since yesterday, every time I open the app, I get \"E-5181: cann",
+    "CALL write_file {\"path\": \"answer.json\", \"content\": \"{\\\"resolution_id\\\": \\\"R-20\\\"}\\n\"}",
+    "RESULT Wrote 26 chars to answer.json",
+    "CALL read_file {\"path\": \"answer.json\"}",
+    "RESULT 1\t{\"resolution_id\": \"R-20\"}",
+    "SAY I have resolved the ticket in `task.json` and written the answer to `answer.json`."
+  ]
+}

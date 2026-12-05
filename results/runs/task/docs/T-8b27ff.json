@@ -1,0 +1,25 @@
+{
+  "dataset": "docs",
+  "tid": "T-8b27ff",
+  "seq": 15,
+  "pass": "task",
+  "model_requests": 0,
+  "input_tokens": 0,
+  "output_tokens": 0,
+  "tool_calls": 0,
+  "reused": true,
+  "lookup_seconds": 0.009288699948228896,
+  "error": null,
+  "decision": {
+    "reuse": true,
+    "matched": "H-b2972d",
+    "similarity": 1.0,
+    "reason": "verified duplicate"
+  },
+  "seconds": 0.009288699948228896,
+  "answer": {
+    "category": "change-request",
+    "duplicate_of": "H-b2972d"
+  },
+  "passed": true
+}

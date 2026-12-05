@@ -1,0 +1,24 @@
+{
+  "dataset": "revisions",
+  "tid": "T-7d4d3f",
+  "seq": 31,
+  "pass": "task",
+  "model_requests": 0,
+  "input_tokens": 0,
+  "output_tokens": 0,
+  "tool_calls": 0,
+  "reused": true,
+  "lookup_seconds": 0.0072589999763295054,
+  "error": null,
+  "decision": {
+    "reuse": true,
+    "matched": "H-64321c",
+    "similarity": 0.7734375,
+    "reason": "verified duplicate"
+  },
+  "seconds": 0.0072589999763295054,
+  "answer": {
+    "count": 1
+  },
+  "passed": true
+}

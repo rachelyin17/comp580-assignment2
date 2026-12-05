@@ -1,0 +1,25 @@
+{
+  "dataset": "bugs",
+  "tid": "T-96a367",
+  "seq": 15,
+  "pass": "combined",
+  "model_requests": 0,
+  "input_tokens": 0,
+  "output_tokens": 0,
+  "tool_calls": 0,
+  "reused": true,
+  "lookup_seconds": 0.005637999973259866,
+  "error": null,
+  "decision": {
+    "reuse": true,
+    "matched": "T-ac643b",
+    "similarity": 0.546875,
+    "reason": "verified duplicate"
+  },
+  "seconds": 0.005637999973259866,
+  "answer": {
+    "component": "ui",
+    "root_cause": "RC-06"
+  },
+  "passed": true
+}

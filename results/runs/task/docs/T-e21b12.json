@@ -1,0 +1,25 @@
+{
+  "dataset": "docs",
+  "tid": "T-e21b12",
+  "seq": 58,
+  "pass": "task",
+  "model_requests": 0,
+  "input_tokens": 0,
+  "output_tokens": 0,
+  "tool_calls": 0,
+  "reused": true,
+  "lookup_seconds": 0.012221399927511811,
+  "error": null,
+  "decision": {
+    "reuse": true,
+    "matched": "H-04d169",
+    "similarity": 0.203125,
+    "reason": "verified duplicate"
+  },
+  "seconds": 0.012221399927511811,
+  "answer": {
+    "category": "change-request",
+    "duplicate_of": "H-04d169"
+  },
+  "passed": true
+}

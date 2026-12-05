@@ -1,0 +1,25 @@
+{
+  "dataset": "configs",
+  "tid": "T-beba7b",
+  "seq": 16,
+  "pass": "combined",
+  "model_requests": 0,
+  "input_tokens": 0,
+  "output_tokens": 0,
+  "tool_calls": 0,
+  "reused": true,
+  "lookup_seconds": 0.004742099903523922,
+  "error": null,
+  "decision": {
+    "reuse": true,
+    "matched": "T-465e19",
+    "similarity": 0.2734375,
+    "reason": "verified duplicate"
+  },
+  "seconds": 0.004742099903523922,
+  "answer": {
+    "environment": "canary",
+    "value": 1
+  },
+  "passed": true
+}

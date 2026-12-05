@@ -1,0 +1,48 @@
+{
+  "dataset": "tickets",
+  "tid": "T-45f943",
+  "seq": 19,
+  "pass": "combined",
+  "model_requests": 7,
+  "input_tokens": 20541,
+  "output_tokens": 244,
+  "tool_calls": 6,
+  "reused": false,
+  "lookup_seconds": 0.007396500091999769,
+  "error": null,
+  "decision": {
+    "reuse": false,
+    "matched": "H-54b8bd",
+    "similarity": 0.2109375,
+    "reason": "validation key differs"
+  },
+  "seconds": 4.4812997000990435,
+  "answer": {
+    "resolution_id": "R-20"
+  },
+  "passed": true,
+  "content_stats": {
+    "outputs": 5,
+    "exact": 0,
+    "diffed": 0,
+    "passthrough": 5,
+    "chars_in": 7692,
+    "chars_out": 7692,
+    "overhead_seconds": 0.0787134999409318
+  },
+  "transcript": [
+    "CALL list_files {\"pattern\": \"*\"}",
+    "RESULT INSTRUCTIONS.md | history.jsonl | task.json",
+    "CALL read_file {\"path\": \"INSTRUCTIONS.md\"}",
+    "RESULT 1\t# Support ticket resolution | 2\t | 3\tYou are a support engineer. One ticket is in `task.json`; your job is to decide which catalogue | 4\tresolution applies and write it to `answer.json`. | 5\t | 6\t## Files in this directory | 7\t | 8\t- `INSTRUCTIONS.md`: this file. | 9\t- `history.jsonl`: one JSON object per line, e",
+    "CALL read_file {\"path\": \"task.json\"}",
+    "RESULT 1\t{ | 2\t  \"tid\": \"T-45f943\", | 3\t  \"seq\": 19, | 4\t  \"product\": \"ledgerline\", | 5\t  \"error_code\": \"e-2148\", | 6\t  \"platform\": \"windows\", | 7\t  \"subject\": \"E-2148: cannot write data directory on Windows\", | 8\t  \"body\": \"Good morning. My setup is LedgerLine 9.1.3, Windows 11 23H2. Starting last week, the moment I op",
+    "CALL grep {\"regex\": \"e-2148\", \"pattern\": \"history.jsonl\"}",
+    "RESULT (no matches for e-2148)",
+    "CALL write_file {\"content\": \"{\\n  \\\"resolution_id\\\": \\\"R-20\\\"\\n}\\n\", \"path\": \"answer.json\"}",
+    "RESULT Wrote 30 chars to answer.json",
+    "CALL read_file {\"path\": \"answer.json\"}",
+    "RESULT 1\t{ | 2\t  \"resolution_id\": \"R-20\" | 3\t}",
+    "SAY I have resolved the ticket. `task.json` describes error `e-2148` (\"cannot write to data directory\") on `windows`, with a body mentioning a network share (\"The data directory lives on a network share mapped by IT\"). According to the resolution guide under **cannot write to data directory**, the story"
+  ]
+}

@@ -1,0 +1,25 @@
+{
+  "dataset": "docs",
+  "tid": "T-c73252",
+  "seq": 54,
+  "pass": "combined",
+  "model_requests": 0,
+  "input_tokens": 0,
+  "output_tokens": 0,
+  "tool_calls": 0,
+  "reused": true,
+  "lookup_seconds": 0.012141999904997647,
+  "error": null,
+  "decision": {
+    "reuse": true,
+    "matched": "H-c34837",
+    "similarity": 0.9296875,
+    "reason": "verified duplicate"
+  },
+  "seconds": 0.012141999904997647,
+  "answer": {
+    "category": "change-rejected",
+    "duplicate_of": "H-c34837"
+  },
+  "passed": true
+}

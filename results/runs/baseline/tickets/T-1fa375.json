@@ -1,0 +1,38 @@
+{
+  "dataset": "tickets",
+  "tid": "T-1fa375",
+  "seq": 21,
+  "pass": "baseline",
+  "model_requests": 9,
+  "input_tokens": 26748,
+  "output_tokens": 211,
+  "tool_calls": 8,
+  "reused": false,
+  "lookup_seconds": 0.0,
+  "error": null,
+  "seconds": 5.448667399934493,
+  "answer": {
+    "resolution_id": "R-05"
+  },
+  "passed": true,
+  "content_stats": null,
+  "transcript": [
+    "CALL list_files {\"pattern\": \"*\"}",
+    "RESULT INSTRUCTIONS.md | history.jsonl | task.json",
+    "CALL read_file {\"path\": \"task.json\"}",
+    "RESULT 1\t{ | 2\t  \"tid\": \"T-1fa375\", | 3\t  \"seq\": 21, | 4\t  \"product\": \"PixelForge\", | 5\t  \"error_code\": \"E-4355\", | 6\t  \"platform\": \"windows\", | 7\t  \"subject\": \"E-4355: crash on launch on Windows\", | 8\t  \"body\": \"Hello support team. We run PixelForge 6.0.6 on Windows 11 23H2. Starting this\\nmorning, the moment I open th",
+    "CALL read_file {\"path\": \"INSTRUCTIONS.md\"}",
+    "RESULT 1\t# Support ticket resolution | 2\t | 3\tYou are a support engineer. One ticket is in `task.json`; your job is to decide which catalogue | 4\tresolution applies and write it to `answer.json`. | 5\t | 6\t## Files in this directory | 7\t | 8\t- `INSTRUCTIONS.md`: this file. | 9\t- `history.jsonl`: one JSON object per line, e",
+    "CALL grep {\"pattern\": \"E-4355\", \"regex\": \"E-4355\"}",
+    "RESULT (no matches for E-4355)",
+    "CALL grep {\"pattern\": \"display scaling\", \"regex\": \"display scaling\"}",
+    "RESULT (no matches for display scaling)",
+    "CALL read_file {\"path\": \"task.json\"}",
+    "RESULT 1\t{ | 2\t  \"tid\": \"T-1fa375\", | 3\t  \"seq\": 21, | 4\t  \"product\": \"PixelForge\", | 5\t  \"error_code\": \"E-4355\", | 6\t  \"platform\": \"windows\", | 7\t  \"subject\": \"E-4355: crash on launch on Windows\", | 8\t  \"body\": \"Hello support team. We run PixelForge 6.0.6 on Windows 11 23H2. Starting this\\nmorning, the moment I open th",
+    "CALL write_file {\"path\": \"answer.json\", \"content\": \"{\\n  \\\"resolution_id\\\": \\\"R-05\\\"\\n}\\n\"}",
+    "RESULT Wrote 30 chars to answer.json",
+    "CALL read_file {\"path\": \"answer.json\"}",
+    "RESULT 1\t{ | 2\t  \"resolution_id\": \"R-05\" | 3\t}",
+    "SAY Resolved ticket T-1fa375 with resolution R-05 based on error code E-4355 and display scaling story."
+  ]
+}

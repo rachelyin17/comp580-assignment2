@@ -1,0 +1,46 @@
+{
+  "dataset": "tickets",
+  "tid": "T-e0a3e1",
+  "seq": 35,
+  "pass": "content",
+  "model_requests": 9,
+  "input_tokens": 114344,
+  "output_tokens": 203,
+  "tool_calls": 8,
+  "reused": false,
+  "lookup_seconds": 0.0,
+  "error": null,
+  "seconds": 37.65938059997279,
+  "answer": {
+    "resolution_id": "R-23"
+  },
+  "passed": true,
+  "content_stats": {
+    "outputs": 7,
+    "exact": 0,
+    "diffed": 0,
+    "passthrough": 7,
+    "chars_in": 92298,
+    "chars_out": 92298,
+    "overhead_seconds": 0.44554339977912605
+  },
+  "transcript": [
+    "CALL list_files {\"pattern\": \"*\"}",
+    "RESULT INSTRUCTIONS.md | history.jsonl | task.json",
+    "CALL read_file {\"path\": \"INSTRUCTIONS.md\"}",
+    "RESULT 1\t# Support ticket resolution | 2\t | 3\tYou are a support engineer. One ticket is in `task.json`; your job is to decide which catalogue | 4\tresolution applies and write it to `answer.json`. | 5\t | 6\t## Files in this directory | 7\t | 8\t- `INSTRUCTIONS.md`: this file. | 9\t- `history.jsonl`: one JSON object per line, e",
+    "CALL read_file {\"path\": \"task.json\"}",
+    "RESULT 1\t{ | 2\t  \"tid\": \"T-e0a3e1\", | 3\t  \"seq\": 35, | 4\t  \"product\": \"CourierOS\", | 5\t  \"error_code\": \"E-5144\", | 6\t  \"platform\": \"android\", | 7\t  \"subject\": \"E-5144: token rejected on Android\", | 8\t  \"body\": \"Good morning. My setup is CourierOS 3.5.1, Android 14 (Glaxy S23). Since yesterday, every time I open the app,",
+    "CALL grep {\"pattern\": \"history.jsonl\", \"regex\": \"E-5144\"}",
+    "RESULT history.jsonl:29: {\"hid\": \"H-34814c\", \"product\": \"CourierOS\", \"error_code\": \"E-5144\", \"platform\": \"android\", \"resolution_id\": \"R-23\", \"subject\": \"E-5144: token rejected on Android\", \"body\": \"Good morning. My setup is C | history.jsonl:37: {\"hid\": \"H-419317\", \"product\": \"CourierOS\", \"error_code\": \"E-51",
+    "CALL grep {\"regex\": \"single sign-on\", \"pattern\": \"history.jsonl\"}",
+    "RESULT history.jsonl:29: {\"hid\": \"H-34814c\", \"product\": \"CourierOS\", \"error_code\": \"E-5144\", \"platform\": \"android\", \"resolution_id\": \"R-23\", \"subject\": \"E-5144: token rejected on Android\", \"body\": \"Good morning. My setup is C | history.jsonl:126: {\"hid\": \"H-a6ba21\", \"product\": \"ledgerline\", \"error_code\": \"e-",
+    "CALL read_file {\"path\": \"history.jsonl\"}",
+    "RESULT 1\t{\"hid\": \"H-a3db45\", \"product\": \"SyncVault\", \"error_code\": \"E-1211\", \"platform\": \"windows\", \"resolution_id\": \"R-01\", \"subject\": \"E-1211: database locked on Windows\", \"body\": \"Hi, I'm using SyncVault 4.2.7 on Windows 11 23H2. Whenever I open the app since\\nthe weekend, the app shows 'E-1211: local d",
+    "CALL write_file {\"path\": \"answer.json\", \"content\": \"{\\\"resolution_id\\\": \\\"R-23\\\"}\\n\"}",
+    "RESULT Wrote 26 chars to answer.json",
+    "CALL read_file {\"path\": \"answer.json\"}",
+    "RESULT 1\t{\"resolution_id\": \"R-23\"}",
+    "SAY Resolved task T-e0a3e1 with resolution R-23 and wrote answer to answer.json."
+  ]
+}

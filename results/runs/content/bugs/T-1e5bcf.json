@@ -1,0 +1,49 @@
+{
+  "dataset": "bugs",
+  "tid": "T-1e5bcf",
+  "seq": 18,
+  "pass": "content",
+  "model_requests": 10,
+  "input_tokens": 192065,
+  "output_tokens": 233,
+  "tool_calls": 9,
+  "reused": false,
+  "lookup_seconds": 0.0,
+  "error": null,
+  "seconds": 21.616870599915273,
+  "answer": {
+    "component": "storage",
+    "root_cause": "RC-05"
+  },
+  "passed": true,
+  "content_stats": {
+    "outputs": 8,
+    "exact": 1,
+    "diffed": 0,
+    "passthrough": 7,
+    "chars_in": 131961,
+    "chars_out": 130991,
+    "overhead_seconds": 0.5670004999265075
+  },
+  "transcript": [
+    "CALL list_files {\"pattern\": \"*\"}",
+    "RESULT INSTRUCTIONS.md | history.jsonl | task.json",
+    "CALL read_file {\"path\": \"INSTRUCTIONS.md\"}",
+    "RESULT 1\t# Bug triage for Lattice | 2\t | 3\tYou are the on-call triager for Lattice, a desktop application. One bug report is in `task.json`; | 4\tyour job is to decide which component owns it and which root cause explains it, and to write | 5\tboth to `answer.json`. | 6\t | 7\t## Files in this directory | 8\t | 9\t- `INSTRUCTIO",
+    "CALL read_file {\"path\": \"task.json\"}",
+    "RESULT 1\t{ | 2\t  \"tid\": \"T-1e5bcf\", | 3\t  \"seq\": 18, | 4\t  \"exception\": \"KeyError\", | 5\t  \"top_frame\": \"lattice/store/query.py::run\", | 6\t  \"version\": \"3.2.9\", | 7\t  \"title\": \"query.run raises KeyError when importing a CSV file\", | 8\t  \"body\": \"ENVIRONMENT:\\n\\nLattice version 3.2.9; operating system Ubuntu 24.04 LTS;\\ns",
+    "CALL grep {\"regex\": \"lattice/store/query\\\\.py::run\", \"pattern\": \"lattice/store/query\\\\.py::run\"}",
+    "RESULT (no matches for lattice/store/query\\.py::run)",
+    "CALL grep {\"pattern\": \"store\", \"regex\": \"store\"}",
+    "RESULT (no matches for store)",
+    "CALL read_file {\"path\": \"history.jsonl\"}",
+    "RESULT 1\t{\"hid\": \"H-333799\", \"exception\": \"KeyError\", \"top_frame\": \"lattice/core/settings.py::merge\", \"version\": \"3.2.1\", \"component\": \"config\", \"root_cause\": \"RC-05\", \"title\": \"Settings.merge Raises KeyError When Opening The Preferences\", \"body\": \"## Environment\\n\\nLattice version 3.2.1; operating system ",
+    "CALL read_file {\"path\": \"task.json\"}",
+    "RESULT [reuse] Identical to task.json, shown earlier.",
+    "CALL write_file {\"path\": \"answer.json\", \"content\": \"{\\\"component\\\": \\\"storage\\\", \\\"root_cause\\\": \\\"RC-05\\\"}\\n\"}",
+    "RESULT Wrote 48 chars to answer.json",
+    "CALL read_file {\"path\": \"answer.json\"}",
+    "RESULT 1\t{\"component\": \"storage\", \"root_cause\": \"RC-05\"}",
+    "SAY Solved task in task.json. Component is `storage` and root cause is `RC-05`. Written to answer.json."
+  ]
+}

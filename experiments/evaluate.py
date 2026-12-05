@@ -39,7 +39,8 @@ NAMES = {"baseline": "Baseline", "task": "Task reuse", "content": "Content reuse
 COLORS = {"baseline": "#257de0", "task": "#f47230", "content": "#00b894", "combined": "#f2a600"}
 METRICS = ["model_requests", "tool_calls", "input_tokens", "seconds"]
 SWEEP = [0.0, 0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 0.9, 1.0]
-TASKS_PER_DATASET = 10      # first N incoming tasks by seq, matching run_agent.py --limit
+TASKS_PER_DATASET = None    # None = every incoming task (run_agent.py --limit 0);
+                            # a number N = the first N by seq (run_agent.py --limit N)
 
 
 def load_runs(pass_name, ds):
@@ -285,7 +286,7 @@ def plot_threshold_sweep(result, total):
     ax.plot(xs, [s["wrong_reuse"] for s in sweep], color="#ec4647", linewidth=2, marker="o",
             markersize=5, label="wrong reuses")
     ax.axhline(cal["correct_reuse"], color="#257de0", linestyle="--", linewidth=1)
-    ax.set_title("Reused tasks (of 80)", loc="left", color="#191919")
+    ax.set_title("Reused tasks (of %d)" % cal["tasks"], loc="left", color="#191919")
     ax.legend(frameon=False, fontsize=9)
 
     ax = axes[1]
@@ -321,11 +322,13 @@ def plot_overhead(table, content_info):
     for ds in datasets:
         o = table[ds]["combined"]["lookup_seconds"] + content_info[ds]["overhead_seconds"]
         overhead.append(o)
-        saved.append(max(0.0, table[ds]["baseline"]["seconds"] - table[ds]["combined"]["seconds"]))
+        saved.append(table[ds]["baseline"]["seconds"] - table[ds]["combined"]["seconds"])
     fig, ax = plt.subplots(figsize=(8, 4))
     xs = range(len(datasets))
     ax.bar([x - 0.2 for x in xs], overhead, 0.36, color="#6a4ce2", label="MinHash overhead (s)")
-    ax.bar([x + 0.2 for x in xs], saved, 0.36, color="#00b894", label="Agent time saved (s)")
+    ax.bar([x + 0.2 for x in xs], saved, 0.36, color="#00b894",
+           label="Agent time saved (s); below 0 = slower than baseline")
+    ax.axhline(0, color="#bbbbbb", linewidth=0.8)
     ax.set_yscale("symlog", linthresh=1)
     ax.set_xticks(list(xs))
     ax.set_xticklabels(datasets)

@@ -1,0 +1,25 @@
+{
+  "dataset": "docs",
+  "tid": "T-b80b0d",
+  "seq": 45,
+  "pass": "task",
+  "model_requests": 0,
+  "input_tokens": 0,
+  "output_tokens": 0,
+  "tool_calls": 0,
+  "reused": true,
+  "lookup_seconds": 0.010483000078238547,
+  "error": null,
+  "decision": {
+    "reuse": true,
+    "matched": "H-54e856",
+    "similarity": 0.9140625,
+    "reason": "verified duplicate"
+  },
+  "seconds": 0.010483000078238547,
+  "answer": {
+    "category": "policy-final",
+    "duplicate_of": "H-54e856"
+  },
+  "passed": true
+}

@@ -1,0 +1,25 @@
+{
+  "dataset": "bugs",
+  "tid": "T-a2590b",
+  "seq": 21,
+  "pass": "combined",
+  "model_requests": 0,
+  "input_tokens": 0,
+  "output_tokens": 0,
+  "tool_calls": 0,
+  "reused": true,
+  "lookup_seconds": 0.010189500055275857,
+  "error": null,
+  "decision": {
+    "reuse": true,
+    "matched": "H-1f71b7",
+    "similarity": 0.8203125,
+    "reason": "verified duplicate"
+  },
+  "seconds": 0.010189500055275857,
+  "answer": {
+    "component": "storage",
+    "root_cause": "RC-10"
+  },
+  "passed": true
+}

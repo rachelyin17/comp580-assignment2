@@ -1,0 +1,28 @@
+{
+  "dataset": "citations",
+  "tid": "T-0f5c7c",
+  "seq": 59,
+  "pass": "task",
+  "model_requests": 0,
+  "input_tokens": 0,
+  "output_tokens": 0,
+  "tool_calls": 0,
+  "reused": true,
+  "lookup_seconds": 0.002218100009486079,
+  "error": null,
+  "decision": {
+    "reuse": true,
+    "matched": "H-34ba3b",
+    "similarity": 1.0,
+    "reason": "verified duplicate"
+  },
+  "seconds": 0.002218100009486079,
+  "answer": {
+    "doi": "10.5555/sigir.2017.b4a2",
+    "status": "incorrect",
+    "wrong_fields": [
+      "authors"
+    ]
+  },
+  "passed": true
+}

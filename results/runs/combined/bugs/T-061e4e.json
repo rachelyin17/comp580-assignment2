@@ -1,0 +1,25 @@
+{
+  "dataset": "bugs",
+  "tid": "T-061e4e",
+  "seq": 56,
+  "pass": "combined",
+  "model_requests": 0,
+  "input_tokens": 0,
+  "output_tokens": 0,
+  "tool_calls": 0,
+  "reused": true,
+  "lookup_seconds": 0.00972949992865324,
+  "error": null,
+  "decision": {
+    "reuse": true,
+    "matched": "T-7d7283",
+    "similarity": 0.6484375,
+    "reason": "verified duplicate"
+  },
+  "seconds": 0.00972949992865324,
+  "answer": {
+    "component": "auth",
+    "root_cause": "RC-19"
+  },
+  "passed": true
+}

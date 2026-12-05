@@ -1,0 +1,44 @@
+{
+  "dataset": "tickets",
+  "tid": "T-b28262",
+  "seq": 30,
+  "pass": "task",
+  "model_requests": 9,
+  "input_tokens": 35383,
+  "output_tokens": 207,
+  "tool_calls": 8,
+  "reused": false,
+  "lookup_seconds": 0.008751899935305119,
+  "error": null,
+  "decision": {
+    "reuse": false,
+    "matched": "H-21c604",
+    "similarity": 0.2265625,
+    "reason": "validation key differs"
+  },
+  "seconds": 5.77637999993749,
+  "answer": {
+    "resolution_id": "R-07"
+  },
+  "passed": true,
+  "content_stats": null,
+  "transcript": [
+    "CALL list_files {\"pattern\": \"*\"}",
+    "RESULT INSTRUCTIONS.md | history.jsonl | task.json",
+    "CALL read_file {\"path\": \"INSTRUCTIONS.md\"}",
+    "RESULT 1\t# Support ticket resolution | 2\t | 3\tYou are a support engineer. One ticket is in `task.json`; your job is to decide which catalogue | 4\tresolution applies and write it to `answer.json`. | 5\t | 6\t## Files in this directory | 7\t | 8\t- `INSTRUCTIONS.md`: this file. | 9\t- `history.jsonl`: one JSON object per line, e",
+    "CALL read_file {\"path\": \"task.json\"}",
+    "RESULT 1\t{ | 2\t  \"tid\": \"T-b28262\", | 3\t  \"seq\": 30, | 4\t  \"product\": \"courieros\", | 5\t  \"error_code\": \"e-5292\", | 6\t  \"platform\": \"windows\", | 7\t  \"subject\": \"E-5292: upload stalls on Windows\", | 8\t  \"body\": \"Hello support team. We run CourierOS 3.5.3 on Windows 11 24H2. Since this\\nmorning, every time I upload a file,",
+    "CALL grep {\"regex\": \"e-5292\", \"pattern\": \"history.jsonl\"}",
+    "RESULT history.jsonl:139: {\"hid\": \"H-7b7ec1\", \"product\": \"courieros\", \"error_code\": \"e-5292\", \"platform\": \"macos\", \"resolution_id\": \"R-03\", \"subject\": \"E-5292: upload stalls on macOS\", \"body\": \"Hi, I'm using CourierOS 3.5.6 on",
+    "CALL grep {\"regex\": \"upload stalled at 0\", \"pattern\": \"history.jsonl\"}",
+    "RESULT history.jsonl:19: {\"hid\": \"H-d5488f\", \"product\": \"tallyboard\", \"error_code\": \"e-6303\", \"platform\": \"macos\", \"resolution_id\": \"R-08\", \"subject\": \"E-6303: upload stalls on macOS\", \"body\": \"Hi, I'm using Tallyboard 1.9.3  | history.jsonl:32: {\"hid\": \"H-6187cd\", \"product\": \"CourierOS\", \"error_code\": \"E-52",
+    "CALL grep {\"regex\": \"VPN\", \"pattern\": \"history.jsonl\"}",
+    "RESULT history.jsonl:49: {\"hid\": \"H-21c604\", \"product\": \"tallyboard\", \"error_code\": \"e-6303\", \"platform\": \"android\", \"resolution_id\": \"R-07\", \"subject\": \"E-6303: upload stalls on Android\", \"body\": \"Hi, I'm using Tallyboard 1. | history.jsonl:122: {\"hid\": \"H-c2c179\", \"product\": \"ledgerline\", \"error_code\": \"e-",
+    "CALL write_file {\"content\": \"{\\\"resolution_id\\\": \\\"R-07\\\"}\\n\", \"path\": \"answer.json\"}",
+    "RESULT Wrote 26 chars to answer.json",
+    "CALL read_file {\"path\": \"answer.json\"}",
+    "RESULT 1\t{\"resolution_id\": \"R-07\"}",
+    "SAY Resolved ticket T-b28262 to R-07 and wrote answer to answer.json."
+  ]
+}

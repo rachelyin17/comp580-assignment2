@@ -23,3 +23,5 @@ results/threshold_replay.json
 __pycache__/
 *.pyc
 .env
+results/runs_failed_402/
+results/old_logs/

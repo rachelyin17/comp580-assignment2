@@ -1,0 +1,43 @@
+{
+  "dataset": "configs",
+  "tid": "T-88915f",
+  "seq": 30,
+  "pass": "baseline",
+  "model_requests": 11,
+  "input_tokens": 80551,
+  "output_tokens": 228,
+  "tool_calls": 10,
+  "reused": false,
+  "lookup_seconds": 0.0,
+  "error": null,
+  "seconds": 7.179457499994896,
+  "answer": {
+    "environment": "prod-eu",
+    "value": 10
+  },
+  "passed": true,
+  "content_stats": null,
+  "transcript": [
+    "CALL list_files {\"pattern\": \"*\"}",
+    "RESULT INSTRUCTIONS.md | history.jsonl | task.json | config\\POLICY.md | config\\canary.yaml | config\\dev.yaml | config\\dr.yaml | config\\prod-apac.yaml | config\\prod-eu.yaml | config\\prod-us-east.yaml | config\\prod-us-west.yaml | config\\staging.yaml",
+    "CALL read_file {\"path\": \"INSTRUCTIONS.md\"}",
+    "RESULT 1\t# Configuration drift audit | 2\t | 3\tYou are a platform engineer. One request about a service's configuration is in `task.json`; answer it | 4\tfrom the files in `config/` and write the answer to `answer.json`. | 5\t | 6\t## Files in this directory | 7\t | 8\t- `INSTRUCTIONS.md`: this file. | 9\t- `task.json`: the requ",
+    "CALL read_file {\"path\": \"task.json\"}",
+    "RESULT 1\t{ | 2\t  \"tid\": \"T-88915f\", | 3\t  \"seq\": 30, | 4\t  \"scenario\": \"cfg-1190\", | 5\t  \"kind\": \"replicas_of\", | 6\t  \"target\": \"prod-eu\", | 7\t  \"subject\": \"CFG-1190: how many replicas does prod-eu run\", | 8\t  \"body\": \"Hi, Hannah Cole from the payments team here. Please read config/prod-eu.yaml for search-gateway and\\ng",
+    "CALL grep {\"regex\": \"replicas\"}",
+    "RESULT INSTRUCTIONS.md:47: - `replicas_of`: how many replicas does <target> run. Answer keys: `environment`, `value`. Example: `{\"environment\": \"prod-eu\", \"value\": 6}` | INSTRUCTIONS.md:48: - `most_replicas`: which environment runs the most replicas. Answer keys: `environment`, `value`. Example: `{\"environme",
+    "CALL grep {\"regex\": \"CFG-1190\"}",
+    "RESULT history.jsonl:11: {\"hid\": \"H-9097b5\", \"scenario\": \"cfg-1190\", \"kind\": \"missing_key\", \"target\": null, \"subject\": \"CFG-1190: which environment is missing a key\", \"body\": \"Hello -- Grace Okafor, payments. Every search-gat | history.jsonl:13: {\"hid\": \"H-3eda3f\", \"scenario\": \"cfg-1190\", \"kind\": \"insecure\",",
+    "CALL grep {\"regex\": \"H-e1d3f9\"}",
+    "RESULT history.jsonl:54: {\"hid\": \"H-e1d3f9\", \"scenario\": \"CFG-1190\", \"kind\": \"replicas_of\", \"target\": \"prod-eu\", \"subject\": \"CFG-1190: how many replicas does prod-eu run\", \"body\": \"Hi, Hannah Cole from the payments team here.",
+    "CALL read_file {\"path\": \"history.jsonl\"}",
+    "RESULT 1\t{\"hid\": \"H-62eb72\", \"scenario\": \"CFG1684\", \"kind\": \"log_level_of\", \"target\": \"prod-apac\", \"subject\": \"CFG-1684: what log level does prod-apac use\", \"body\": \"Hi, Mei Lin from the support team here. Read the prod-apac configuration of shipping-api and report its logging level.\\n\\nIt is the value of ",
+    "CALL read_file {\"path\": \"config/prod-eu.yaml\"}",
+    "RESULT 1\t# search-gateway -- prod-eu environment. Generated from the shared template; see POLICY.md before editing. | 2\t# Keys marked (uniform) must hold the same value in every environment. | 3\t | 4\tservice: | 5\t  name: search-gateway | 6\t  replicas: 10   # may vary per environment | 7\t  port: 9000   # listening port",
+    "CALL write_file {\"path\": \"answer.json\", \"content\": \"{\\n  \\\"environment\\\": \\\"prod-eu\\\",\\n  \\\"value\\\": 10\\n}\\n\"}",
+    "RESULT Wrote 46 chars to answer.json",
+    "CALL read_file {\"path\": \"answer.json\"}",
+    "RESULT 1\t{ | 2\t  \"environment\": \"prod-eu\", | 3\t  \"value\": 10 | 4\t}",
+    "SAY I have resolved the task and written the answer to `answer.json`."
+  ]
+}

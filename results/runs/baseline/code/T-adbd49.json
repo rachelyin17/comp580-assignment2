@@ -1,0 +1,42 @@
+{
+  "dataset": "code",
+  "tid": "T-adbd49",
+  "seq": 33,
+  "pass": "baseline",
+  "model_requests": 8,
+  "input_tokens": 60794,
+  "output_tokens": 207,
+  "tool_calls": 7,
+  "reused": false,
+  "lookup_seconds": 0.0,
+  "error": null,
+  "seconds": 5.27264770003967,
+  "answer": {
+    "file": "adapters/adyen.py",
+    "codes": [
+      "REFUSED",
+      "NOT_ENOUGH_BALANCE",
+      "EXPIRED_CARD",
+      "CVC_DECLINED"
+    ]
+  },
+  "passed": true,
+  "content_stats": null,
+  "transcript": [
+    "CALL list_files {\"pattern\": \"*\"}",
+    "RESULT INSTRUCTIONS.md | history.jsonl | task.json | adapters\\__init__.py | adapters\\adyen.py | adapters\\braintree.py | adapters\\checkout.py | adapters\\paypal.py | adapters\\square.py | adapters\\stripe.py | core\\__init__.py | core\\errors.py | core\\http.py | docs\\CONVENTIONS.md",
+    "CALL read_file {\"path\": \"INSTRUCTIONS.md\"}",
+    "RESULT 1\t# Convention audit of copy-pasted payment adapters | 2\t | 3\tYou are reviewing a payments SDK. One request about its adapters is in `task.json`; answer it from the | 4\tsource files in `adapters/`, `core/` and `docs/` and write the answer to `answer.json`. | 5\t | 6\t## Files in this directory | 7\t | 8\t- `INSTRUCTI",
+    "CALL read_file {\"path\": \"task.json\"}",
+    "RESULT 1\t{ | 2\t  \"tid\": \"T-adbd49\", | 3\t  \"seq\": 33, | 4\t  \"scenario\": \"SDK1000\", | 5\t  \"kind\": \"decline_codes_of\", | 6\t  \"target\": \"adyen\", | 7\t  \"subject\": \"SDK-1000: which decline codes does the adyen adapter treat as permanent\", | 8\t  \"body\": \"Much appreciated, Daniel Ortega\\n\\nHi, Daniel Ortega from the support tea",
+    "CALL read_file {\"path\": \"history.jsonl\"}",
+    "RESULT 1\t{\"hid\": \"H-7aa00a\", \"scenario\": \"SDK-1798\", \"kind\": \"missing_idempotency\", \"target\": null, \"subject\": \"SDK-1798: which adapter forgets the idempotency key\", \"body\": \"Hi, Jonas Berg from the QA team here. Which tillbox adapter has a charge or refund method that omits\\nthe idempotency key required b",
+    "CALL read_file {\"path\": \"adapters/adyen.py\"}",
+    "RESULT 1\t\"\"\"Adyen payment adapter for the tollgate SDK. | 2\t | 3\tCopied from the shared adapter template; the retry, timeout and signing behaviour must stay | 4\tidentical across providers (docs/CONVENTIONS.md). Only names, URLs, headers and the | 5\tprovider's own decline codes are meant to differ. | 6\t\"\"\" | 7\t | 8\timpor",
+    "CALL write_file {\"content\": \"{\\n  \\\"file\\\": \\\"adapters/adyen.py\\\",\\n  \\\"codes\\\": [\\\"REFUSED\\\", \\\"NOT_ENOUGH_BALANCE\\\", \\\"EXPIRED_CARD\\\", \\\"CVC_DECLINED\\\"]\\n}\\n\", \"path\": \"answer.json\"}",
+    "RESULT Wrote 112 chars to answer.json",
+    "CALL read_file {\"path\": \"answer.json\"}",
+    "RESULT 1\t{ | 2\t  \"file\": \"adapters/adyen.py\", | 3\t  \"codes\": [\"REFUSED\", \"NOT_ENOUGH_BALANCE\", \"EXPIRED_CARD\", \"CVC_DECLINED\"] | 4\t}",
+    "SAY I have completed the task and written the correct decline codes for `adapters/adyen.py` to `answer.json`."
+  ]
+}

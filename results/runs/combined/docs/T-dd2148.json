@@ -1,0 +1,25 @@
+{
+  "dataset": "docs",
+  "tid": "T-dd2148",
+  "seq": 21,
+  "pass": "combined",
+  "model_requests": 0,
+  "input_tokens": 0,
+  "output_tokens": 0,
+  "tool_calls": 0,
+  "reused": true,
+  "lookup_seconds": 0.013837799895554781,
+  "error": null,
+  "decision": {
+    "reuse": true,
+    "matched": "H-8f0d0f",
+    "similarity": 0.765625,
+    "reason": "verified duplicate"
+  },
+  "seconds": 0.013837799895554781,
+  "answer": {
+    "category": "incident-resolved",
+    "duplicate_of": "H-8f0d0f"
+  },
+  "passed": true
+}

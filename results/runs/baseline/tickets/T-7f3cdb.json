@@ -1,0 +1,34 @@
+{
+  "dataset": "tickets",
+  "tid": "T-7f3cdb",
+  "seq": 54,
+  "pass": "baseline",
+  "model_requests": 7,
+  "input_tokens": 21218,
+  "output_tokens": 154,
+  "tool_calls": 6,
+  "reused": false,
+  "lookup_seconds": 0.0,
+  "error": null,
+  "seconds": 4.396213799947873,
+  "answer": {
+    "resolution_id": "R-25"
+  },
+  "passed": true,
+  "content_stats": null,
+  "transcript": [
+    "CALL list_files {\"pattern\": \"*\"}",
+    "RESULT INSTRUCTIONS.md | history.jsonl | task.json",
+    "CALL read_file {\"path\": \"INSTRUCTIONS.md\"}",
+    "RESULT 1\t# Support ticket resolution | 2\t | 3\tYou are a support engineer. One ticket is in `task.json`; your job is to decide which catalogue | 4\tresolution applies and write it to `answer.json`. | 5\t | 6\t## Files in this directory | 7\t | 8\t- `INSTRUCTIONS.md`: this file. | 9\t- `history.jsonl`: one JSON object per line, e",
+    "CALL read_file {\"path\": \"task.json\"}",
+    "RESULT 1\t{ | 2\t  \"tid\": \"T-7f3cdb\", | 3\t  \"seq\": 54, | 4\t  \"product\": \"SyncVault\", | 5\t  \"error_code\": \"E-1322\", | 6\t  \"platform\": \"android\", | 7\t  \"subject\": \"E-1322: crash on launch on Android\", | 8\t  \"body\": \"Hello support team. We run SyncVault 4.2.2 on Android 15 (Pixel 8). Since last week, every time I log in, I g",
+    "CALL grep {\"pattern\": \"history.jsonl\", \"regex\": \"E-1322\"}",
+    "RESULT history.jsonl:26: {\"hid\": \"H-db09f5\", \"product\": \"SyncVault\", \"error_code\": \"E1322\", \"platform\": \"windows\", \"resolution_id\": \"R-22\", \"subject\": \"E-1322: crash on launch on Windows\", \"body\": \"Good morning. My setup is S | history.jsonl:50: {\"hid\": \"H-ecd363\", \"product\": \"SyncVault\", \"error_code\": \"E132",
+    "CALL write_file {\"content\": \"{\\n  \\\"resolution_id\\\": \\\"R-25\\\"\\n}\\n\", \"path\": \"answer.json\"}",
+    "RESULT Wrote 30 chars to answer.json",
+    "CALL read_file {\"path\": \"answer.json\"}",
+    "RESULT 1\t{ | 2\t  \"resolution_id\": \"R-25\" | 3\t}",
+    "SAY I have resolved the task and written the answer to `answer.json`."
+  ]
+}

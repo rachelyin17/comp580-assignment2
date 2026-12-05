@@ -1,0 +1,25 @@
+{
+  "dataset": "code",
+  "tid": "T-b1b84a",
+  "seq": 39,
+  "pass": "task",
+  "model_requests": 0,
+  "input_tokens": 0,
+  "output_tokens": 0,
+  "tool_calls": 0,
+  "reused": true,
+  "lookup_seconds": 0.005048999912105501,
+  "error": null,
+  "decision": {
+    "reuse": true,
+    "matched": "H-7bfcd8",
+    "similarity": 0.78125,
+    "reason": "verified duplicate"
+  },
+  "seconds": 0.005048999912105501,
+  "answer": {
+    "file": "adapters/adyen.py",
+    "value": 60
+  },
+  "passed": true
+}

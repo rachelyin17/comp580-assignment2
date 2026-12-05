@@ -1,0 +1,25 @@
+{
+  "dataset": "hosts",
+  "tid": "T-f3006c",
+  "seq": 21,
+  "pass": "combined",
+  "model_requests": 0,
+  "input_tokens": 0,
+  "output_tokens": 0,
+  "tool_calls": 0,
+  "reused": true,
+  "lookup_seconds": 0.007065400015562773,
+  "error": null,
+  "decision": {
+    "reuse": true,
+    "matched": "H-de0b00",
+    "similarity": 1.0,
+    "reason": "verified duplicate"
+  },
+  "seconds": 0.007065400015562773,
+  "answer": {
+    "host": "edge-05",
+    "service": "nginx"
+  },
+  "passed": true
+}

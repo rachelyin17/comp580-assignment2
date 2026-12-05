@@ -1,0 +1,24 @@
+{
+  "dataset": "revisions",
+  "tid": "T-6e6fa1",
+  "seq": 18,
+  "pass": "task",
+  "model_requests": 0,
+  "input_tokens": 0,
+  "output_tokens": 0,
+  "tool_calls": 0,
+  "reused": true,
+  "lookup_seconds": 0.0057903999695554376,
+  "error": null,
+  "decision": {
+    "reuse": true,
+    "matched": "T-08fb24",
+    "similarity": 1.0,
+    "reason": "verified duplicate"
+  },
+  "seconds": 0.0057903999695554376,
+  "answer": {
+    "count": 1
+  },
+  "passed": true
+}

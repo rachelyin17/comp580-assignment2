@@ -1,0 +1,24 @@
+{
+  "dataset": "tickets",
+  "tid": "T-58d177",
+  "seq": 63,
+  "pass": "combined",
+  "model_requests": 0,
+  "input_tokens": 0,
+  "output_tokens": 0,
+  "tool_calls": 0,
+  "reused": true,
+  "lookup_seconds": 0.009064699988812208,
+  "error": null,
+  "decision": {
+    "reuse": true,
+    "matched": "T-9d421c",
+    "similarity": 0.7109375,
+    "reason": "verified duplicate"
+  },
+  "seconds": 0.009064699988812208,
+  "answer": {
+    "resolution_id": "R-24"
+  },
+  "passed": true
+}

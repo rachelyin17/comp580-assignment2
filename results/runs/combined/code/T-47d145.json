@@ -1,0 +1,25 @@
+{
+  "dataset": "code",
+  "tid": "T-47d145",
+  "seq": 12,
+  "pass": "combined",
+  "model_requests": 0,
+  "input_tokens": 0,
+  "output_tokens": 0,
+  "tool_calls": 0,
+  "reused": true,
+  "lookup_seconds": 0.002570900018326938,
+  "error": null,
+  "decision": {
+    "reuse": true,
+    "matched": "T-623e9a",
+    "similarity": 0.2890625,
+    "reason": "verified duplicate"
+  },
+  "seconds": 0.002570900018326938,
+  "answer": {
+    "file": "adapters/adyen.py",
+    "value": "https://api.adyen.com/v1"
+  },
+  "passed": true
+}

@@ -1,0 +1,24 @@
+{
+  "dataset": "revisions",
+  "tid": "T-24d676",
+  "seq": 38,
+  "pass": "task",
+  "model_requests": 0,
+  "input_tokens": 0,
+  "output_tokens": 0,
+  "tool_calls": 0,
+  "reused": true,
+  "lookup_seconds": 0.0027868999168276787,
+  "error": null,
+  "decision": {
+    "reuse": true,
+    "matched": "H-286327",
+    "similarity": 1.0,
+    "reason": "verified duplicate"
+  },
+  "seconds": 0.0027868999168276787,
+  "answer": {
+    "value": 12
+  },
+  "passed": true
+}

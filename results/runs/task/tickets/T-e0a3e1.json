@@ -1,0 +1,24 @@
+{
+  "dataset": "tickets",
+  "tid": "T-e0a3e1",
+  "seq": 35,
+  "pass": "task",
+  "model_requests": 0,
+  "input_tokens": 0,
+  "output_tokens": 0,
+  "tool_calls": 0,
+  "reused": true,
+  "lookup_seconds": 0.0075329000828787684,
+  "error": null,
+  "decision": {
+    "reuse": true,
+    "matched": "H-34814c",
+    "similarity": 0.6875,
+    "reason": "verified duplicate"
+  },
+  "seconds": 0.0075329000828787684,
+  "answer": {
+    "resolution_id": "R-23"
+  },
+  "passed": true
+}

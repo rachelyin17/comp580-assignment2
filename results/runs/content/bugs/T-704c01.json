@@ -1,0 +1,51 @@
+{
+  "dataset": "bugs",
+  "tid": "T-704c01",
+  "seq": 50,
+  "pass": "content",
+  "model_requests": 11,
+  "input_tokens": 236214,
+  "output_tokens": 278,
+  "tool_calls": 10,
+  "reused": false,
+  "lookup_seconds": 0.0,
+  "error": null,
+  "seconds": 40.921715799951926,
+  "answer": {
+    "component": "importer",
+    "root_cause": "RC-12"
+  },
+  "passed": false,
+  "content_stats": {
+    "outputs": 9,
+    "exact": 0,
+    "diffed": 0,
+    "passthrough": 9,
+    "chars_in": 131073,
+    "chars_out": 131073,
+    "overhead_seconds": 0.5392912001116201
+  },
+  "transcript": [
+    "CALL list_files {\"pattern\": \"*\"}",
+    "RESULT INSTRUCTIONS.md | history.jsonl | task.json",
+    "CALL read_file {\"path\": \"INSTRUCTIONS.md\"}",
+    "RESULT 1\t# Bug triage for Lattice | 2\t | 3\tYou are the on-call triager for Lattice, a desktop application. One bug report is in `task.json`; | 4\tyour job is to decide which component owns it and which root cause explains it, and to write | 5\tboth to `answer.json`. | 6\t | 7\t## Files in this directory | 8\t | 9\t- `INSTRUCTIO",
+    "CALL read_file {\"path\": \"task.json\"}",
+    "RESULT 1\t{ | 2\t  \"tid\": \"T-704c01\", | 3\t  \"seq\": 50, | 4\t  \"exception\": \"ValueError\", | 5\t  \"top_frame\": \"lattice/io/csv.py::parse\", | 6\t  \"version\": \"3.1.3\", | 7\t  \"title\": \"Csv.parse Raises ValueError When Running A Bulk Import\", | 8\t  \"body\": \"## Environment\\n\\nLattice version 3.1.3; operating system Windows 11 24H2;",
+    "CALL grep {\"regex\": \"lattice/io/csv\\\\.py::parse\", \"pattern\": \"lattice/io/csv.py::parse\"}",
+    "RESULT (no matches for lattice/io/csv\\.py::parse)",
+    "CALL grep {\"regex\": \"ValueError\", \"pattern\": \"ValueError\"}",
+    "RESULT (no matches for ValueError)",
+    "CALL read_file {\"path\": \"history.jsonl\"}",
+    "RESULT 1\t{\"hid\": \"H-333799\", \"exception\": \"KeyError\", \"top_frame\": \"lattice/core/settings.py::merge\", \"version\": \"3.2.1\", \"component\": \"config\", \"root_cause\": \"RC-05\", \"title\": \"Settings.merge Raises KeyError When Opening The Preferences\", \"body\": \"## Environment\\n\\nLattice version 3.2.1; operating system ",
+    "CALL grep {\"regex\": \"H-153c46\", \"pattern\": \"H-153c46\"}",
+    "RESULT (no matches for H-153c46)",
+    "CALL grep {\"pattern\": \"1.234,56\", \"regex\": \"1\\\\.234,56\"}",
+    "RESULT (no matches for 1\\.234,56)",
+    "CALL write_file {\"path\": \"answer.json\", \"content\": \"{\\\"component\\\": \\\"importer\\\", \\\"root_cause\\\": \\\"RC-12\\\"}\"}",
+    "RESULT Wrote 48 chars to answer.json",
+    "CALL read_file {\"path\": \"answer.json\"}",
+    "RESULT 1\t{\"component\": \"importer\", \"root_cause\": \"RC-12\"}",
+    "SAY I have triaged the bug in `task.json` and written the final answer to `answer.json`."
+  ]
+}

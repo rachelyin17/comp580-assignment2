@@ -1,0 +1,24 @@
+{
+  "dataset": "tickets",
+  "tid": "T-dec940",
+  "seq": 59,
+  "pass": "combined",
+  "model_requests": 0,
+  "input_tokens": 0,
+  "output_tokens": 0,
+  "tool_calls": 0,
+  "reused": true,
+  "lookup_seconds": 0.008029400021769106,
+  "error": null,
+  "decision": {
+    "reuse": true,
+    "matched": "T-69368e",
+    "similarity": 0.703125,
+    "reason": "verified duplicate"
+  },
+  "seconds": 0.008029400021769106,
+  "answer": {
+    "resolution_id": "R-11"
+  },
+  "passed": true
+}

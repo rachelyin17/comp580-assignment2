@@ -1,0 +1,34 @@
+{
+  "dataset": "tickets",
+  "tid": "T-2230de",
+  "seq": 62,
+  "pass": "baseline",
+  "model_requests": 7,
+  "input_tokens": 20526,
+  "output_tokens": 202,
+  "tool_calls": 6,
+  "reused": false,
+  "lookup_seconds": 0.0,
+  "error": null,
+  "seconds": 3.875672099995427,
+  "answer": {
+    "resolution_id": "R-22"
+  },
+  "passed": true,
+  "content_stats": null,
+  "transcript": [
+    "CALL list_files {\"pattern\": \"*\"}",
+    "RESULT INSTRUCTIONS.md | history.jsonl | task.json",
+    "CALL read_file {\"path\": \"INSTRUCTIONS.md\"}",
+    "RESULT 1\t# Support ticket resolution | 2\t | 3\tYou are a support engineer. One ticket is in `task.json`; your job is to decide which catalogue | 4\tresolution applies and write it to `answer.json`. | 5\t | 6\t## Files in this directory | 7\t | 8\t- `INSTRUCTIONS.md`: this file. | 9\t- `history.jsonl`: one JSON object per line, e",
+    "CALL read_file {\"path\": \"task.json\"}",
+    "RESULT 1\t{ | 2\t  \"tid\": \"T-2230de\", | 3\t  \"seq\": 62, | 4\t  \"product\": \"syncvault\", | 5\t  \"error_code\": \"e-1248\", | 6\t  \"platform\": \"windows\", | 7\t  \"subject\": \"E-1248: upload stalls on Windows\", | 8\t  \"body\": \"Hi, I'm using SyncVault 4.2.3 on Windows 11 24H2. Whenever I upload a file since Tuesday, the app\\nshows 'E-124",
+    "CALL grep {\"regex\": \"e-1248\", \"pattern\": \"history.jsonl\"}",
+    "RESULT (no matches for e-1248)",
+    "CALL write_file {\"path\": \"answer.json\", \"content\": \"{\\n  \\\"resolution_id\\\": \\\"R-22\\\"\\n}\\n\"}",
+    "RESULT Wrote 30 chars to answer.json",
+    "CALL read_file {\"path\": \"answer.json\"}",
+    "RESULT 1\t{ | 2\t  \"resolution_id\": \"R-22\" | 3\t}",
+    "SAY I have successfully resolved the ticket by identifying the error code `E-1248` (\"upload stalled at 0 bytes/s\") and matching the story cue \"battery saver\" with platform \"windows\" (which maps to `R-22`), and written the answer to `answer.json`."
+  ]
+}

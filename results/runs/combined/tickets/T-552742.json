@@ -1,0 +1,52 @@
+{
+  "dataset": "tickets",
+  "tid": "T-552742",
+  "seq": 14,
+  "pass": "combined",
+  "model_requests": 9,
+  "input_tokens": 42181,
+  "output_tokens": 211,
+  "tool_calls": 8,
+  "reused": false,
+  "lookup_seconds": 0.004081499995663762,
+  "error": null,
+  "decision": {
+    "reuse": false,
+    "matched": "H-057478",
+    "similarity": 0.2734375,
+    "reason": "validation key differs"
+  },
+  "seconds": 5.332616499974392,
+  "answer": {
+    "resolution_id": "R-10"
+  },
+  "passed": false,
+  "content_stats": {
+    "outputs": 7,
+    "exact": 0,
+    "diffed": 0,
+    "passthrough": 7,
+    "chars_in": 16010,
+    "chars_out": 16010,
+    "overhead_seconds": 0.06581139995250851
+  },
+  "transcript": [
+    "CALL list_files {\"pattern\": \"*\"}",
+    "RESULT INSTRUCTIONS.md | history.jsonl | task.json",
+    "CALL read_file {\"path\": \"INSTRUCTIONS.md\"}",
+    "RESULT 1\t# Support ticket resolution | 2\t | 3\tYou are a support engineer. One ticket is in `task.json`; your job is to decide which catalogue | 4\tresolution applies and write it to `answer.json`. | 5\t | 6\t## Files in this directory | 7\t | 8\t- `INSTRUCTIONS.md`: this file. | 9\t- `history.jsonl`: one JSON object per line, e",
+    "CALL read_file {\"path\": \"task.json\"}",
+    "RESULT 1\t{ | 2\t  \"tid\": \"T-552742\", | 3\t  \"seq\": 14, | 4\t  \"product\": \"Tallyboard\", | 5\t  \"error_code\": \"E-6192\", | 6\t  \"platform\": \"macos\", | 7\t  \"subject\": \"E-6192: cannot write data directory on macOS\", | 8\t  \"body\": \"Regards, Omar Haddad, Tessa Labs\\n\\nHi, I'm using Tallyboard 1.9.6 on macOS 15.3. Starting last week",
+    "CALL grep {\"regex\": \"E-6192\", \"pattern\": \"history.jsonl\"}",
+    "RESULT history.jsonl:27: {\"hid\": \"H-057478\", \"product\": \"Tallyboard\", \"error_code\": \"E-6192\", \"platform\": \"android\", \"resolution_id\": \"R-10\", \"subject\": \"E-6192: cannot write data directory on Android\", \"body\": \"Hello support | history.jsonl:43: {\"hid\": \"H-449df6\", \"product\": \"Tallyboard\", \"error_code\": \"E-6",
+    "CALL grep {\"regex\": \"macos\", \"pattern\": \"history.jsonl\"}",
+    "RESULT history.jsonl:2: {\"hid\": \"H-e38c47\", \"product\": \"pixelforge\", \"error_code\": \"e-4355\", \"platform\": \"macos\", \"resolution_id\": \"R-05\", \"subject\": \"E-4355: crash on launch on macOS\", \"body\": \"Good morning. My setup is Pix | history.jsonl:4: {\"hid\": \"H-44ca2e\", \"product\": \"ledgerline\", \"error_code\": \"e-218",
+    "CALL grep {\"pattern\": \"history.jsonl\", \"regex\": \"E-6192.*macos\"}",
+    "RESULT (no matches for E-6192.*macos)",
+    "CALL write_file {\"path\": \"answer.json\", \"content\": \"{\\\"resolution_id\\\": \\\"R-10\\\"}\\n\"}",
+    "RESULT Wrote 26 chars to answer.json",
+    "CALL read_file {\"path\": \"answer.json\"}",
+    "RESULT 1\t{\"resolution_id\": \"R-10\"}",
+    "SAY Resolved task T-552742 with resolution R-10 and wrote answer to answer.json."
+  ]
+}

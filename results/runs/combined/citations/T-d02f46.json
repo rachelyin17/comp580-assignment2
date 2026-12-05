@@ -1,0 +1,29 @@
+{
+  "dataset": "citations",
+  "tid": "T-d02f46",
+  "seq": 67,
+  "pass": "combined",
+  "model_requests": 0,
+  "input_tokens": 0,
+  "output_tokens": 0,
+  "tool_calls": 0,
+  "reused": true,
+  "lookup_seconds": 0.0020700000459328294,
+  "error": null,
+  "decision": {
+    "reuse": true,
+    "matched": "H-773c67",
+    "similarity": 1.0,
+    "reason": "verified duplicate"
+  },
+  "seconds": 0.0020700000459328294,
+  "answer": {
+    "doi": "10.5555/kdd.2023.a8d7",
+    "status": "incorrect",
+    "wrong_fields": [
+      "title",
+      "year"
+    ]
+  },
+  "passed": true
+}

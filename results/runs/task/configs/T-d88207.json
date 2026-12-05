@@ -1,0 +1,47 @@
+{
+  "dataset": "configs",
+  "tid": "T-d88207",
+  "seq": 27,
+  "pass": "task",
+  "model_requests": 10,
+  "input_tokens": 24823,
+  "output_tokens": 253,
+  "tool_calls": 9,
+  "reused": false,
+  "lookup_seconds": 0.004805200034752488,
+  "error": null,
+  "decision": {
+    "reuse": false,
+    "matched": "H-04637c",
+    "similarity": 0.734375,
+    "reason": "validation key differs"
+  },
+  "seconds": 6.118962200009264,
+  "answer": {
+    "environment": "prod-us-east",
+    "key": "auth.allow_anonymous"
+  },
+  "passed": true,
+  "content_stats": null,
+  "transcript": [
+    "CALL list_files {\"pattern\": \"*\"}",
+    "RESULT INSTRUCTIONS.md | history.jsonl | task.json | config\\POLICY.md | config\\canary.yaml | config\\dev.yaml | config\\prod-apac.yaml | config\\prod-eu.yaml | config\\prod-us-east.yaml | config\\staging.yaml",
+    "CALL read_file {\"path\": \"INSTRUCTIONS.md\"}",
+    "RESULT 1\t# Configuration drift audit | 2\t | 3\tYou are a platform engineer. One request about a service's configuration is in `task.json`; answer it | 4\tfrom the files in `config/` and write the answer to `answer.json`. | 5\t | 6\t## Files in this directory | 7\t | 8\t- `INSTRUCTIONS.md`: this file. | 9\t- `task.json`: the requ",
+    "CALL read_file {\"path\": \"task.json\"}",
+    "RESULT 1\t{ | 2\t  \"tid\": \"T-d88207\", | 3\t  \"seq\": 27, | 4\t  \"scenario\": \"CFG-1266\", | 5\t  \"kind\": \"insecure\", | 6\t  \"target\": null, | 7\t  \"subject\": \"CFG-1266: which environment violates a security requirement\", | 8\t  \"body\": \"Hello -- Mei Lin, QA. POLICY.md names two security requirements every billing-\\napi environment",
+    "CALL grep {\"regex\": \"CFG-1266\", \"pattern\": \"history.jsonl\"}",
+    "RESULT (no matches for CFG-1266)",
+    "CALL read_file {\"path\": \"config/POLICY.md\"}",
+    "RESULT 1\t# Configuration policy for billing-api | 2\t | 3\tEvery environment under `config/` is generated from one template. The keys below must hold | 4\tthe same value in every environment; a difference on any of them is drift and is a defect. | 5\t | 6\t- `service.port` | 7\t- `service.request_timeout_ms` | 8\t- `service.ma",
+    "CALL list_files {\"pattern\": \"config/*.yaml\"}",
+    "RESULT config\\canary.yaml | config\\dev.yaml | config\\prod-apac.yaml | config\\prod-eu.yaml | config\\prod-us-east.yaml | config\\staging.yaml",
+    "CALL grep {\"pattern\": \"config/*.yaml\", \"regex\": \"verify|allow_anonymous\"}",
+    "RESULT config\\canary.yaml:27: allow_anonymous: false   # SECURITY: must be false in every environment (uniform) | config\\canary.yaml:31: verify: true   # SECURITY: must be true in every environment (uniform) | config\\dev.yaml:27: allow_anonymous: false   # SECURITY: must be false in every environment (uniform)",
+    "CALL write_file {\"content\": \"{\\n  \\\"environment\\\": \\\"prod-us-east\\\",\\n  \\\"key\\\": \\\"auth.allow_anonymous\\\"\\n}\\n\", \"path\": \"answer.json\"}",
+    "RESULT Wrote 69 chars to answer.json",
+    "CALL read_file {\"path\": \"answer.json\"}",
+    "RESULT 1\t{ | 2\t  \"environment\": \"prod-us-east\", | 3\t  \"key\": \"auth.allow_anonymous\" | 4\t}",
+    "SAY I have identified the insecure configuration requirement violation (`auth.allow_anonymous` set to `true` in `prod-us-east`) and written the answer to `answer.json`."
+  ]
+}

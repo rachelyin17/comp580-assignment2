@@ -1,0 +1,51 @@
+{
+  "dataset": "docs",
+  "tid": "T-f78b68",
+  "seq": 30,
+  "pass": "combined",
+  "model_requests": 8,
+  "input_tokens": 96559,
+  "output_tokens": 231,
+  "tool_calls": 7,
+  "reused": false,
+  "lookup_seconds": 0.012352499994449317,
+  "error": null,
+  "decision": {
+    "reuse": false,
+    "matched": "H-142dd3",
+    "similarity": 0.84375,
+    "reason": "validation key differs"
+  },
+  "seconds": 5.829117999994196,
+  "answer": {
+    "category": "policy-draft",
+    "duplicate_of": null
+  },
+  "passed": true,
+  "content_stats": {
+    "outputs": 6,
+    "exact": 0,
+    "diffed": 0,
+    "passthrough": 6,
+    "chars_in": 97261,
+    "chars_out": 97261,
+    "overhead_seconds": 0.4662232999689877
+  },
+  "transcript": [
+    "CALL list_files {\"pattern\": \"*\"}",
+    "RESULT INSTRUCTIONS.md | history.jsonl | task.json",
+    "CALL read_file {\"path\": \"INSTRUCTIONS.md\"}",
+    "RESULT 1\t# Internal memo classification | 2\t | 3\tYou are a records clerk. One internal memo is in `task.json`; your job is to decide which of | 4\tthe eight document categories it belongs to, say which history record (if any) describes the | 5\tsame document, and write both to `answer.json`. | 6\t | 7\t## Files in this di",
+    "CALL read_file {\"path\": \"task.json\"}",
+    "RESULT 1\t{ | 2\t  \"tid\": \"T-f78b68\", | 3\t  \"seq\": 30, | 4\t  \"title\": \"POL-965: Policy Governing The Ledger Core\", | 5\t  \"body\": \"SCOPE:\\n\\nThis policy applies to every user of the Ledger Core and is in draft. The policy owner is Elena\\nVasquez (Platform Engineering); yearly audits against the controls listed here a",
+    "CALL grep {\"pattern\": \"history.jsonl\", \"regex\": \"POL-965\"}",
+    "RESULT history.jsonl:93: {\"hid\": \"H-142dd3\", \"category\": \"policy-final\", \"title\": \"POL-965: Policy Governing The Ledger Core\", \"body\": \"SCOPE:\\n\\nThis policy applies to every user of the Ledger Core and is in force. The polic",
+    "CALL read_file {\"path\": \"history.jsonl\"}",
+    "RESULT 1\t{\"hid\": \"H-f6f53e\", \"category\": \"change-rejected\", \"title\": \"CHG-3397: Message Broker change memo\", \"body\": \"## Summary\\n\\nThe Message Broker change described below is declined as of this writing. It was\\nraised by Tomas Lindqvist of Infrastructure and touches 13 hosts behind the\\nMessage Broker, ",
+    "CALL write_file {\"content\": \"{\\n  \\\"category\\\": \\\"policy-draft\\\",\\n  \\\"duplicate_of\\\": null\\n}\\n\", \"path\": \"answer.json\"}",
+    "RESULT Wrote 57 chars to answer.json",
+    "CALL read_file {\"path\": \"answer.json\"}",
+    "RESULT 1\t{ | 2\t  \"category\": \"policy-draft\", | 3\t  \"duplicate_of\": null | 4\t}",
+    "SAY I have successfully classified the document in `task.json` as `policy-draft` and verified that no identical document exists in `history.jsonl` (the history record for `POL-965` has `policy-final` status, making it a different document). The answer has been written to `answer.json`."
+  ]
+}

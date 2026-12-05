@@ -1,0 +1,43 @@
+{
+  "dataset": "configs",
+  "tid": "T-d4fd9f",
+  "seq": 19,
+  "pass": "baseline",
+  "model_requests": 11,
+  "input_tokens": 36836,
+  "output_tokens": 704,
+  "tool_calls": 10,
+  "reused": false,
+  "lookup_seconds": 0.0,
+  "error": null,
+  "seconds": 7.998483599978499,
+  "answer": {
+    "environment": "canary",
+    "key": "cache.max_entries"
+  },
+  "passed": false,
+  "content_stats": null,
+  "transcript": [
+    "CALL list_files {\"pattern\": \"*\"}",
+    "RESULT INSTRUCTIONS.md | history.jsonl | task.json | config\\POLICY.md | config\\canary.yaml | config\\dev.yaml | config\\dr.yaml | config\\prod-apac.yaml | config\\prod-eu.yaml | config\\prod-us-east.yaml | config\\prod-us-west.yaml | config\\staging.yaml | config\\test.yaml",
+    "CALL read_file {\"path\": \"INSTRUCTIONS.md\"}",
+    "RESULT 1\t# Configuration drift audit | 2\t | 3\tYou are a platform engineer. One request about a service's configuration is in `task.json`; answer it | 4\tfrom the files in `config/` and write the answer to `answer.json`. | 5\t | 6\t## Files in this directory | 7\t | 8\t- `INSTRUCTIONS.md`: this file. | 9\t- `task.json`: the requ",
+    "CALL read_file {\"path\": \"task.json\"}",
+    "RESULT 1\t{ | 2\t  \"tid\": \"T-d4fd9f\", | 3\t  \"seq\": 19, | 4\t  \"scenario\": \"cfg-1076\", | 5\t  \"kind\": \"drift\", | 6\t  \"target\": null, | 7\t  \"subject\": \"CFG-1076: which environment drifted on a uniform key\", | 8\t  \"body\": \"Hello -- Daniel Ortega, security. Please audit the catalog-api configs for\\ndrift: find the environment w",
+    "CALL read_file {\"path\": \"config/POLICY.md\"}",
+    "RESULT 1\t# Configuration policy for catalog-api | 2\t | 3\tEvery environment under `config/` is generated from one template. The keys below must hold | 4\tthe same value in every environment; a difference on any of them is drift and is a defect. | 5\t | 6\t- `service.port` | 7\t- `service.request_timeout_ms` | 8\t- `service.ma",
+    "CALL grep {\"regex\": \"cfg-1076\", \"pattern\": \"scenario\"}",
+    "RESULT (no matches for cfg-1076)",
+    "CALL list_files {\"pattern\": \"config/*.yaml\"}",
+    "RESULT config\\canary.yaml | config\\dev.yaml | config\\dr.yaml | config\\prod-apac.yaml | config\\prod-eu.yaml | config\\prod-us-east.yaml | config\\prod-us-west.yaml | config\\staging.yaml | config\\test.yaml",
+    "CALL bash {\"command\": \"python -c \\\"\\nimport yaml, glob\\n\\nuniform_keys = [\\n    'service.port', 'service.request_timeout_ms', 'service.max_body_kb',\\n    'database.pool_size', 'database.statement_timeout_ms', '",
+    "RESULT Key cache.max_entries has multiple values: {'config\\\\canary.yaml': None, 'config\\\\dev.yaml': 5000, 'config\\\\dr.yaml': 5000, 'config\\\\prod-apac.yaml': 5000, 'config\\\\prod-eu.yaml': 5000, 'config\\\\prod-us-east.yaml': 5000, 'config\\\\prod-us-west.yaml': 5000, 'config\\\\staging.yaml': 5000, 'config\\\\test.",
+    "CALL bash {\"command\": \"python -c \\\"\\nimport yaml\\nfor f in ['config/canary.yaml', 'config/dev.yaml', 'config/prod-us-east.yaml']:\\n    print(f, '---')\\n    with open(f) as fh:\\n        print(fh.read())\\n\\\"\"}",
+    "RESULT config/canary.yaml --- | # catalog-api -- canary environment. Generated from the shared template; see POLICY.md before editing. | # Keys marked (uniform) must hold the same value in every environment. |  | service: |   name: catalog-api |   replicas: 1   # may vary per environment |   port: 9000   # listening por",
+    "CALL write_file {\"content\": \"{\\n  \\\"environment\\\": \\\"canary\\\",\\n  \\\"key\\\": \\\"cache.max_entries\\\"\\n}\\n\", \"path\": \"answer.json\"}",
+    "RESULT Wrote 60 chars to answer.json",
+    "CALL read_file {\"path\": \"answer.json\"}",
+    "RESULT 1\t{ | 2\t  \"environment\": \"canary\", | 3\t  \"key\": \"cache.max_entries\" | 4\t}",
+    "SAY I have audited the configuration files and written the drift finding to `answer.json`."
+  ]
+}

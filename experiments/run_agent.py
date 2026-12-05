@@ -155,8 +155,9 @@ def summarize_transcript(messages):
 
 
 def save(out_path, m):
-    if m["error"] and "HTTP 429" in m["error"]:
-        return          # rate-limited: not a result; left unsaved so a rerun retries it
+    if m["error"] and ("HTTP " in m["error"] or "unreachable" in m["error"]):
+        return          # API failure (rate limit, quota, billing, network): not a result;
+                        # left unsaved so a rerun retries it
     os.makedirs(os.path.dirname(out_path), exist_ok=True)
     with open(out_path, "w", encoding="utf-8") as f:
         json.dump(m, f, indent=2)

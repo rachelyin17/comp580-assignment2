@@ -1,0 +1,25 @@
+{
+  "dataset": "configs",
+  "tid": "T-e018e4",
+  "seq": 33,
+  "pass": "combined",
+  "model_requests": 0,
+  "input_tokens": 0,
+  "output_tokens": 0,
+  "tool_calls": 0,
+  "reused": true,
+  "lookup_seconds": 0.007383799995295703,
+  "error": null,
+  "decision": {
+    "reuse": true,
+    "matched": "T-602bce",
+    "similarity": 0.90625,
+    "reason": "verified duplicate"
+  },
+  "seconds": 0.007383799995295703,
+  "answer": {
+    "environment": "canary",
+    "key": "cache.ttl_s"
+  },
+  "passed": true
+}

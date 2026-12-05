@@ -1,0 +1,25 @@
+{
+  "dataset": "hosts",
+  "tid": "T-ee8b1b",
+  "seq": 16,
+  "pass": "task",
+  "model_requests": 0,
+  "input_tokens": 0,
+  "output_tokens": 0,
+  "tool_calls": 0,
+  "reused": true,
+  "lookup_seconds": 0.005226400098763406,
+  "error": null,
+  "decision": {
+    "reuse": true,
+    "matched": "H-199ee4",
+    "similarity": 0.875,
+    "reason": "verified duplicate"
+  },
+  "seconds": 0.005226400098763406,
+  "answer": {
+    "host": "cache-04",
+    "mount": "/srv/cache"
+  },
+  "passed": true
+}

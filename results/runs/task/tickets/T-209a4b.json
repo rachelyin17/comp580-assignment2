@@ -1,0 +1,40 @@
+{
+  "dataset": "tickets",
+  "tid": "T-209a4b",
+  "seq": 25,
+  "pass": "task",
+  "model_requests": 7,
+  "input_tokens": 20522,
+  "output_tokens": 154,
+  "tool_calls": 6,
+  "reused": false,
+  "lookup_seconds": 0.009250200004316866,
+  "error": null,
+  "decision": {
+    "reuse": false,
+    "matched": "T-45f943",
+    "similarity": 0.59375,
+    "reason": "same key but similarity 0.59 < 0.65"
+  },
+  "seconds": 35.55710860004183,
+  "answer": {
+    "resolution_id": "R-11"
+  },
+  "passed": true,
+  "content_stats": null,
+  "transcript": [
+    "CALL list_files {\"pattern\": \"*\"}",
+    "RESULT INSTRUCTIONS.md | history.jsonl | task.json",
+    "CALL read_file {\"path\": \"INSTRUCTIONS.md\"}",
+    "RESULT 1\t# Support ticket resolution | 2\t | 3\tYou are a support engineer. One ticket is in `task.json`; your job is to decide which catalogue | 4\tresolution applies and write it to `answer.json`. | 5\t | 6\t## Files in this directory | 7\t | 8\t- `INSTRUCTIONS.md`: this file. | 9\t- `history.jsonl`: one JSON object per line, e",
+    "CALL read_file {\"path\": \"task.json\"}",
+    "RESULT 1\t{ | 2\t  \"tid\": \"T-209a4b\", | 3\t  \"seq\": 25, | 4\t  \"product\": \"ledgerline\", | 5\t  \"error_code\": \"e-2148\", | 6\t  \"platform\": \"windows\", | 7\t  \"subject\": \"E-2148: cannot write data directory on Windows\", | 8\t  \"body\": \"Good morning. My setup is LedgerLine 9.1.3, Windows 11 23H2. Starting last week, the moment I op",
+    "CALL grep {\"pattern\": \"history.jsonl\", \"regex\": \"e-2148\"}",
+    "RESULT (no matches for e-2148)",
+    "CALL write_file {\"content\": \"{\\\"resolution_id\\\": \\\"R-11\\\"}\\n\", \"path\": \"answer.json\"}",
+    "RESULT Wrote 26 chars to answer.json",
+    "CALL read_file {\"path\": \"answer.json\"}",
+    "RESULT 1\t{\"resolution_id\": \"R-11\"}",
+    "SAY Solved task.json: determined resolution_id is R-11 and wrote answer.json."
+  ]
+}

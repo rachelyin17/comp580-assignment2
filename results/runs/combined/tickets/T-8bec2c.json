@@ -1,0 +1,24 @@
+{
+  "dataset": "tickets",
+  "tid": "T-8bec2c",
+  "seq": 31,
+  "pass": "combined",
+  "model_requests": 0,
+  "input_tokens": 0,
+  "output_tokens": 0,
+  "tool_calls": 0,
+  "reused": true,
+  "lookup_seconds": 0.005279700038954616,
+  "error": null,
+  "decision": {
+    "reuse": true,
+    "matched": "H-5d4900",
+    "similarity": 0.6875,
+    "reason": "verified duplicate"
+  },
+  "seconds": 0.005279700038954616,
+  "answer": {
+    "resolution_id": "R-07"
+  },
+  "passed": true
+}

@@ -1,0 +1,25 @@
+{
+  "dataset": "bugs",
+  "tid": "T-27278a",
+  "seq": 24,
+  "pass": "combined",
+  "model_requests": 0,
+  "input_tokens": 0,
+  "output_tokens": 0,
+  "tool_calls": 0,
+  "reused": true,
+  "lookup_seconds": 0.0114676000084728,
+  "error": null,
+  "decision": {
+    "reuse": true,
+    "matched": "T-b7279b",
+    "similarity": 1.0,
+    "reason": "verified duplicate"
+  },
+  "seconds": 0.0114676000084728,
+  "answer": {
+    "component": "networking",
+    "root_cause": "RC-10"
+  },
+  "passed": true
+}

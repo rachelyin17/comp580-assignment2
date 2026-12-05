@@ -1,0 +1,24 @@
+{
+  "dataset": "revisions",
+  "tid": "T-7fa883",
+  "seq": 11,
+  "pass": "combined",
+  "model_requests": 0,
+  "input_tokens": 0,
+  "output_tokens": 0,
+  "tool_calls": 0,
+  "reused": true,
+  "lookup_seconds": 0.0032261000014841557,
+  "error": null,
+  "decision": {
+    "reuse": true,
+    "matched": "T-08fb24",
+    "similarity": 0.171875,
+    "reason": "verified duplicate"
+  },
+  "seconds": 0.0032261000014841557,
+  "answer": {
+    "count": 1
+  },
+  "passed": true
+}
